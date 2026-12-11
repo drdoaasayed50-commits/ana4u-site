@@ -74,7 +74,7 @@ def main():
     topic = queue.pop(0)
     prompt = build_prompt(topic)
     if GROQ_API_KEY:
-        raw = call_api("https://api.groq.com/openai/v1/chat/completions", "llama-3.3-70b-versatile", prompt, GROQ_API_KEY)
+        raw = call_api("https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b", prompt, GROQ_API_KEY)
     else:
         raw = call_api("https://text.pollinations.ai/openai", "openai", prompt)
 
