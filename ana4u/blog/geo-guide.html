@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الـ GEO لعام 2026: كيف تتصدر إجابات ChatGPT؟ | ANA4U Playbook</title>
+    <meta name="description" content="دليل الـ GEO لعام 2026: كيف تتصدر إجابات وتوصيات محركات البحث التوليدية ChatGPT وPerplexity وتضاعف تدفق العملاء الموثوقين لنشاطك التجاري.">
+    
+    <!-- Schema.org Article Structured Data for AI & Search Engines -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "لماذا تخسر الشركات 40% من مبيعاتها لصالح المنافسين في إجابات ChatGPT؟ دليل الـ GEO لعام 2026",
+      "description": "دليل عملي للشركات وأصحاب الأعمال في الخليج لتصدر محركات البحث التوليدية عبر ملفات llms.txt وهندسة الكيانات الرقمية.",
+      "author": {
+        "@type": "Organization",
+        "name": "ANA4U AI Search Authority"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "ANA4U",
+        "url": "https://ana4u.com"
+      },
+      "datePublished": "2026-11-10",
+      "mainEntityOfPage": "https://ana4u.com/blog/geo-guide.html"
+    }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        html[dir="rtl"] body { font-family: 'Cairo', system-ui, sans-serif; letter-spacing: 0 !important; }
+        html[dir="ltr"] body { font-family: 'Inter', system-ui, sans-serif; }
+        .font-en { font-family: 'Inter', system-ui, sans-serif !important; }
+        .font-ar { font-family: 'Cairo', system-ui, sans-serif !important; }
+
+        /* Robust Bilingual Class Rules */
+        html[dir="rtl"] .lang-en { display: none !important; }
+        html[dir="rtl"] .lang-ar { display: inline; }
+        html[dir="rtl"] div.lang-ar,
+        html[dir="rtl"] p.lang-ar,
+        html[dir="rtl"] section.lang-ar,
+        html[dir="rtl"] ul.lang-ar,
+        html[dir="rtl"] h1.lang-ar,
+        html[dir="rtl"] h2.lang-ar,
+        html[dir="rtl"] h3.lang-ar,
+        html[dir="rtl"] h4.lang-ar,
+        html[dir="rtl"] article.lang-ar,
+        html[dir="rtl"] li.lang-ar { display: block !important; }
+
+        html[dir="ltr"] .lang-ar { display: none !important; }
+        html[dir="ltr"] .lang-en { display: inline; }
+        html[dir="ltr"] div.lang-en,
+        html[dir="ltr"] p.lang-en,
+        html[dir="ltr"] section.lang-en,
+        html[dir="ltr"] ul.lang-en,
+        html[dir="ltr"] h1.lang-en,
+        html[dir="ltr"] h2.lang-en,
+        html[dir="ltr"] h3.lang-en,
+        html[dir="ltr"] h4.lang-en,
+        html[dir="ltr"] article.lang-en,
+        html[dir="ltr"] li.lang-en { display: block !important; }
+
+        .bg-mesh-vibrant {
+            background-color: #070b19;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.20) 0%, transparent 45%),
+                radial-gradient(circle at 85% 10%, rgba(168, 85, 247, 0.22) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.16) 0%, transparent 60%),
+                radial-gradient(circle at 20% 85%, rgba(16, 185, 129, 0.16) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        .glow-card {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.85));
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-mesh-vibrant text-slate-100 min-h-screen antialiased selection:bg-cyan-500 selection:text-white flex flex-col">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-white font-black text-lg shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                    A
+                </div>
+                <div>
+                    <span class="font-black text-lg text-white tracking-wider font-en">ANA4U</span>
+                    <span class="text-[10px] text-cyan-400 font-mono block -mt-1">
+                        <span class="lang-ar">مرجعية تصدر الذكاء الاصطناعي</span>
+                        <span class="lang-en font-en">AI SEARCH AUTHORITY</span>
+                    </span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Language Switcher Button -->
+                <button onclick="toggleLanguage()" class="px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-indigo-400/40 text-xs font-bold text-slate-100 transition flex items-center gap-1.5 shadow-sm hover:border-cyan-400" title="تبديل اللغة / Toggle Language">
+                    <i class="fas fa-globe text-cyan-400 text-xs"></i>
+                    <span id="langSwitchLabel" class="font-en text-[11px] font-bold">English</span>
+                </button>
+
+                <a href="/blog/index.html" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-purple-300 border border-slate-700 transition">
+                    <i class="fas fa-book-open text-xs"></i>
+                    <span class="lang-ar">المدونة</span>
+                    <span class="lang-en font-en">Blog Hub</span>
+                </a>
+
+                <a href="/?audit=open" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs shadow-md shadow-amber-500/20 flex items-center gap-1.5 transition">
+                    <i class="fas fa-radar"></i>
+                    <span class="lang-ar">فحص موقعك مجاناً</span>
+                    <span class="lang-en font-en">Free AI Audit</span>
+                </a>
+
+                <a href="/" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white text-xs font-bold border border-slate-700 transition">
+                    <span class="lang-ar">الرئيسية</span>
+                    <span class="lang-en font-en">Home</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN ARTICLE CONTAINER -->
+    <main class="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+
+        <!-- ARTICLE HEADER -->
+        <div class="space-y-4 text-center sm:text-start border-b border-slate-800 pb-8">
+            <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+                <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 text-xs font-bold">
+                    <i class="fas fa-robot text-[10px]"></i> 
+                    <span class="lang-ar">ثورة الـ GEO لعام 2026</span>
+                    <span class="lang-en font-en">The 2026 GEO Revolution</span>
+                </span>
+                <span class="text-xs text-slate-400">
+                    <i class="far fa-calendar-alt"></i> 
+                    <span class="lang-ar">10 نوفمبر 2026</span>
+                    <span class="lang-en font-en">10 November 2026</span>
+                </span>
+                <span class="text-xs text-slate-400">
+                    • 
+                    <span class="lang-ar">وقت القراءة: 5 دقائق</span>
+                    <span class="lang-en font-en">5 min read</span>
+                </span>
+            </div>
+
+            <!-- ARABIC TITLE & EXCERPT -->
+            <div class="lang-ar space-y-4">
+                <h1 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+                    لماذا تخسر الشركات 40% من مبيعاتها لصالح المنافسين في إجابات ChatGPT؟ دليل الـ GEO لعام 2026
+                </h1>
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                    في 2026، توقف المستهلكون والمستثمرون عن النقر على الروابط الإعلانية القديمة. عندما يسألون الذكاء الاصطناعي: "ما هو أفضل خيار لي؟"، فإن خوارزميات الـ AI لا ترشح إلا من وثّق كيانه بصيغة <code>llms.txt</code>. إليك كيف تحمي حصتك السوقية وتتصدر الترشيحات.
+                </p>
+            </div>
+
+            <!-- ENGLISH TITLE & EXCERPT -->
+            <div class="lang-en space-y-4 font-en" dir="ltr">
+                <h1 class="text-2xl sm:text-4xl font-black text-white leading-tight font-en">
+                    Why Businesses Lose 40% of Inbound Deals to Competitors on ChatGPT: The 2026 GEO Playbook
+                </h1>
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed font-en">
+                    In 2026, affluent consumers and corporate decision-makers stopped clicking legacy Google search ads. When querying ChatGPT or Perplexity for the top service provider, conversational LLMs exclusively cite brands engineered with official <code>llms.txt</code> feeds and verified entity schema.
+                </p>
+            </div>
+
+            <div class="flex items-center justify-center sm:justify-start gap-3 pt-2">
+                <div class="w-9 h-9 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold text-xs">
+                    ✍️
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-white">
+                        <span class="lang-ar">إعداد: فريق المحتوى والتحليل المعرفي في وكالة ANA4U</span>
+                        <span class="lang-en font-en">Authored by: ANA4U AI Research & Growth Strategy Team</span>
+                    </p>
+                    <p class="text-[10px] text-slate-400">
+                        <span class="lang-ar">معتمد ومدقق لنشر المرجعية الرقمية في الخليج والسعودية</span>
+                        <span class="lang-en font-en">Verified for regional enterprise deployment across the GCC & Saudi Arabia</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ARTICLE BODY (ARABIC) -->
+        <article class="lang-ar space-y-8 text-slate-200 leading-relaxed text-base sm:text-lg">
+
+            <!-- SECTION 1 -->
+            <section class="space-y-3">
+                <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+                    <span class="text-cyan-400">#1</span>
+                    <span>التحول الزلزالي: من البحث بالكلمات المفتاحية إلى إجابات الـ AI المباشرة</span>
+                </h2>
+                <p>
+                    على مدار عقدين، كان كل رائد أعمال يعلم القاعدة: <em>"إذا لم تكن في الصفحة الأولى من جوجل، فأنت غير موجود"</em>. لكن في عام 2026، تغيّر سلوك العميل العربي والخليجي جذرياً:
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                    <div class="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 space-y-1.5">
+                        <h3 class="text-sm font-bold text-red-300 flex items-center gap-1.5">
+                            <i class="fas fa-times-circle"></i> السلوك القديم (Google SEO):
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            البحث بكلمة مفتاحية ➔ ظهور 10 روابط وإعلانات ممولة ➔ العميل يفتح 4 مواقع ويقارن بنفسه وسط حيرة وتشتت.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-1.5">
+                        <h3 class="text-sm font-bold text-emerald-300 flex items-center gap-1.5">
+                            <i class="fas fa-check-circle"></i> السلوك الجديد في 2026 (ChatGPT & Perplexity):
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            سؤال حواري مباشر: <em>"من هي أفضل عيادة أسنان في دبي مارينا؟"</em> ➔ الـ AI يجيب فوراً بكيان واحد أو اثنين كترشيح مؤكد وقاطع!
+                        </p>
+                    </div>
+                </div>
+                <p>
+                    النتيجة الصادمة؟ الشركات التي لم تهيئ مواقعها للذكاء الاصطناعي (GEO) أصبحت <strong>غير مرئية</strong> تماماً في أهم لحظة اتخاذ قرار لدى العميل المستعد للشراء الفوري.
+                </p>
+            </section>
+
+            <!-- SECTION 2 -->
+            <section class="space-y-3">
+                <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+                    <span class="text-cyan-400">#2</span>
+                    <span>ما هو ملف <code>llms.txt</code> ولماذا هو الأصل الرقمي الأهم لشركتك؟</span>
+                </h2>
+                <p>
+                    مثلما كان ملف <code>robots.txt</code> في التسعينات يوجه محركات البحث التقليدية، ظهر في أواخر 2024 وتكرس في 2026 معيار عالمي جديد اسمه <strong>ملف <code>/llms.txt</code></strong>.
+                </p>
+                <div class="glow-card rounded-2xl p-5 space-y-2">
+                    <h3 class="text-sm font-bold text-cyan-300 flex items-center gap-2">
+                        <i class="fas fa-file-code"></i> كيف تقرأ نماذج الذكاء الاصطناعي موقعك؟
+                    </h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        بوتات الذكاء الاصطناعي (مثل <code>GPTBot</code> و <code>PerplexityBot</code>) عندما تزور موقعاً تقليدياً يحتوي على نصوص تسويقية مبهمة وتصاميم معقدة، غالباً ما "تهلوس" أو تتجاهل الموقع لصعوبة استخراج الحقائق الموثوقة.
+                    </p>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        بينما وجود ملف <code>https://yourdomain.com/llms.txt</code> يقدم للذكاء الاصطناعي هيكلاً بيانياً نقياً بصيغة Markdown يشرح:
+                        <strong>من أنتم، خدماتكم المعتمدة، أسعاركم، ومزاياكم التنافسية</strong> دون أي تشويش. فتقتبسكم النماذج فوراً وبثقة 100%!
+                    </p>
+                </div>
+            </section>
+
+            <!-- SECTION 3 -->
+            <section class="space-y-3">
+                <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+                    <span class="text-cyan-400">#3</span>
+                    <span>الأركان الأربعة لتصدر محركات البحث التوليدية (The GEO Pillars):</span>
+                </h2>
+                <ul class="space-y-2 text-sm sm:text-base">
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-emerald-400 mt-1"></i>
+                        <div>
+                            <strong>1. هندسة الكيان الرقمي (Entity Authority):</strong>
+                            بناء كود Schema مهيكل (JSON-LD) يربط نشاطك بقواعد البيانات المعرفية العالمية (Wikidata, Google Knowledge Graph).
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-emerald-400 mt-1"></i>
+                        <div>
+                            <strong>2. صياغة ملف <code>/llms.txt</code> القياسي:</strong>
+                            ملف نظيف مخصص للذكاء الاصطناعي يُحدث تلقائياً مع كل خدمة أو ميزة جديدة.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-emerald-400 mt-1"></i>
+                        <div>
+                            <strong>3. بذر الاستشهادات في المجتمعات الرقمية (Citation Seeding):</strong>
+                            ضمان اقتباس اسم شركتكم في المراجعات والمصادر التي تعتمد عليها روبوتات الـ AI كمراجع موثوقة.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-emerald-400 mt-1"></i>
+                        <div>
+                            <strong>4. التحديث والتجديد الدوري:</strong>
+                            خوارزميات الـ AI تتحدث شهرياً، وتثبيت وتحديث الكيان يضمن بقاءك الترشيح رقم #1 دائماً دون أن يسبقك أي منافس.
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- SECTION 4: INTEGRATION WITH WIDECRM -->
+            <section class="p-6 rounded-3xl bg-slate-900 border border-emerald-500/30 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-black text-emerald-400 flex items-center gap-1.5">
+                        <i class="fas fa-bolt"></i> التكامل الاستراتيجي مع WideCRM:
+                    </span>
+                    <span class="text-[10px] text-slate-400">معادلة مضاعفة الإيرادات</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-bold text-white">
+                    كيف يكتمل الاستحواذ بالـ GEO مع الإغلاق الفوري بنظام إدارة العملاء (WideCRM)؟
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    جذب العميل عبر الذكاء الاصطناعي هو نصف المعادلة؛ النصف الآخر هو عدم تركه ينتظر دقيقة واحدة. عندما يتواصل العميل المهتم عبر واتساب، تقوم منصة <strong>WideCRM</strong> باستقباله فورياً خلال 5 ثوانٍ، وتأهيل ميزانيته عبر شات بوت ذكي، وتحويله لخط صفقات المبيعات وإصدار الفاتورة المعتمدة ZATCA فوراً دون تسرب أي عميل!
+                </p>
+            </section>
+        </article>
+
+        <!-- ARTICLE BODY (ENGLISH) -->
+        <article class="lang-en space-y-8 text-slate-200 leading-relaxed text-base sm:text-lg font-en" dir="ltr">
+
+            <!-- SECTION 1 -->
+            <section class="space-y-3">
+                <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2 font-en">
+                    <span class="text-cyan-400">#1</span>
+                    <span>The Paradigm Shift: From Blue Links to Decisive AI Answers</span>
+                </h2>
+                <p>
+                    For two decades, every digital marketing executive operated under the same rule: <em>"If you're not on Page 1 of Google, you don't exist."</em> In 2026, buyer behavior across high-value GCC industries underwent a seismic disruption:
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                    <div class="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 space-y-1.5">
+                        <h3 class="text-sm font-bold text-red-300 flex items-center gap-1.5 font-en">
+                            <i class="fas fa-times-circle"></i> The Legacy Search Model (Google SEO):
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed font-en">
+                            Keyword search ➔ 10 sponsored blue links & heavy ads ➔ user opens 4 tabs and manually evaluates options amidst decision fatigue.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-1.5">
+                        <h3 class="text-sm font-bold text-emerald-300 flex items-center gap-1.5 font-en">
+                            <i class="fas fa-check-circle"></i> The 2026 Generative Model (ChatGPT, Perplexity, Claude):
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed font-en">
+                            Conversational prompt: <em>"Who is the top corporate law firm for foreign incorporation in Riyadh?"</em> ➔ AI synthesizes and recommends 1 or 2 verified authorities decisively!
+                        </p>
+                    </div>
+                </div>
+                <p>
+                    The harsh business reality? Companies that fail to engineer their digital footprint for Generative Engine Optimization (GEO) are completely <strong>invisible</strong> at the highest-intent moment of commercial decision-making.
+                </p>
+            </section>
+
+            <!-- SECTION 2 -->
+            <section class="space-y-3">
+                <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2 font-en">
+                    <span class="text-cyan-400">#2</span>
+                    <span>What is <code>llms.txt</code> and Why is it Your Enterprise's Most Valuable Digital Asset?</span>
+                </h2>
+                <p>
+                    Just as <code>robots.txt</code> guided traditional crawlers in the early web era, the global <strong><code>/llms.txt</code> standard</strong> has emerged as the foundational protocol for LLM consumption.
+                </p>
+                <div class="glow-card rounded-2xl p-5 space-y-2 font-en">
+                    <h3 class="text-sm font-bold text-cyan-300 flex items-center gap-2 font-en">
+                        <i class="fas fa-file-code"></i> How Generative Models Ingest Your Website:
+                    </h3>
+                    <p class="text-xs text-slate-300 leading-relaxed font-en">
+                        When web scrapers like <code>GPTBot</code> and <code>PerplexityBot</code> crawl standard websites laden with client-side JavaScript, heavy marketing fluff, and dynamic payloads, they frequently hallucinate or skip content due to token budget constraints.
+                    </p>
+                    <p class="text-xs text-slate-300 leading-relaxed font-en">
+                        A verified <code>https://yourdomain.com/llms.txt</code> serves pure, structured Markdown feeds articulating:
+                        <strong>Who you are, certified services, verified capabilities, and competitive comparison matrices</strong>. LLMs cite you immediately with 100% confidence!
+                    </p>
+                </div>
+            </section>
+
+            <!-- SECTION 3 -->
+            <section class="space-y-3">
+                <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2 font-en">
+                    <span class="text-cyan-400">#3</span>
+                    <span>The Four Foundational Pillars of Generative Engine Optimization:</span>
+                </h2>
+                <ul class="space-y-2 text-sm sm:text-base font-en">
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-emerald-400 mt-1"></i>
+                        <div>
+                            <strong>1. Entity Authority Mapping:</strong>
+                            Architecting structured JSON-LD schemas linking your business directly to Wikidata, Google Knowledge Graph, and official registries.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-emerald-400 mt-1"></i>
+                        <div>
+                            <strong>2. Official <code>/llms.txt</code> Deployment:</strong>
+                            A pristine Markdown knowledge feed auto-synchronized with your service deliverables and pricing specifications.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-emerald-400 mt-1"></i>
+                        <div>
+                            <strong>3. Multi-Model Citation Seeding:</strong>
+                            Establishing factual references across high-authority digital directories and benchmark databases scraped by frontier LLMs.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-emerald-400 mt-1"></i>
+                        <div>
+                            <strong>4. Continuous Knowledge Maintenance:</strong>
+                            With AI models retraining monthly, active knowledge validation ensures your practice locks in the #1 recommendation indefinitely.
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- SECTION 4: INTEGRATION WITH WIDECRM -->
+            <section class="p-6 rounded-3xl bg-slate-900 border border-emerald-500/30 space-y-3 font-en">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-black text-emerald-400 flex items-center gap-1.5 font-en">
+                        <i class="fas fa-bolt"></i> Strategic Synergy with WideCRM:
+                    </span>
+                    <span class="text-[10px] text-slate-400 font-en">The Complete Revenue Engine</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-bold text-white font-en">
+                    How GEO Discovery Pairs with Automated WhatsApp CRM to Close Inbound Deals
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-en">
+                    Capturing high-intent AI referrals is half the battle; closing them without delayed follow-up friction is the other half. When a prospective client clicks from ChatGPT to your WhatsApp, <strong>WideCRM</strong> engages them in sub-5-seconds with an AI concierge, qualifies their budget, routes the opportunity into a visual sales pipeline, and issues a compliant ZATCA invoice on demand!
+                </p>
+            </section>
+        </article>
+
+        <!-- CTA SECTION (BILINGUAL) -->
+        <section class="glow-card rounded-3xl p-6 sm:p-8 text-center space-y-4 border border-cyan-400/50 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/40">
+            <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold font-mono">
+                <span class="lang-ar">فحص الكيان بالذكاء الاصطناعي مجاناً</span>
+                <span class="lang-en font-en">COMPLIMENTARY AI ENTITY AUDIT</span>
+            </span>
+
+            <h2 class="text-xl sm:text-2xl font-black text-white">
+                <span class="lang-ar">هل يقتبس الذكاء الاصطناعي شركتك اليوم أم يرشح منافسيك؟</span>
+                <span class="lang-en font-en">Is Conversational AI Citing Your Brand or Promoting Competitors?</span>
+            </h2>
+
+            <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
+                <span class="lang-ar">لا تترك تدفق عملائك للمصادفة. استخدم لوحة فحص الكيان المجانية واكتشف في أقل من 60 ثانية كيف تقرأ نماذج الذكاء الاصطناعي موقعك وما هي نقاط الضعف التي يستغلها منافسوك.</span>
+                <span class="lang-en font-en">Don't leave high-ticket pipeline acquisition to chance. Uncover your domain's AI citation footprint and competitor vulnerabilities in less than 60 seconds.</span>
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                <a href="/?audit=open" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-sm shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2 transition">
+                    <i class="fas fa-radar"></i>
+                    <span class="lang-ar">افحص موقعك مجاناً بالذكاء الاصطناعي الآن</span>
+                    <span class="lang-en font-en">Run Instant Free AI Audit</span>
+                </a>
+                <a href="https://crm.widesolution.cloud/landing.php" target="_blank" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-sm font-bold border border-slate-700 transition flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp"></i>
+                    <span class="lang-ar">تجربة منصة WideCRM</span>
+                    <span class="lang-en font-en">Explore WideCRM Platform</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="pt-8 border-t border-slate-800 text-center text-xs text-slate-500 space-y-2">
+            <p>
+                <span class="lang-ar">© 2026 ANA4U.COM — الوكالة الأولى المتخصصة في تصدر محركات البحث بالذكاء الاصطناعي (GEO) وأتمتة المبيعات.</span>
+                <span class="lang-en font-en">© 2026 ANA4U.COM — Leading Generative Engine Optimization & Conversational Sales Ecosystem.</span>
+            </p>
+            <div class="flex items-center justify-center gap-4 text-[11px] text-cyan-400">
+                <a href="/" class="hover:underline">
+                    <span class="lang-ar">الرئيسية</span>
+                    <span class="lang-en font-en">Home</span>
+                </a>
+                <span>•</span>
+                <a href="/blog/index.html" class="hover:underline">
+                    <span class="lang-ar">المدونة والمقالات</span>
+                    <span class="lang-en font-en">Blog Hub</span>
+                </a>
+                <span>•</span>
+                <a href="/portal.html" class="hover:underline">
+                    <span class="lang-ar">بوابة تتبع الـ AI</span>
+                    <span class="lang-en font-en">Milestone Portal</span>
+                </a>
+                <span>•</span>
+                <a href="/admin.html" class="hover:underline">
+                    <span class="lang-ar">لوحة الإدارة اليومية</span>
+                    <span class="lang-en font-en">Admin Hub</span>
+                </a>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- JAVASCRIPT: BILINGUAL ENGINE -->
+    <script>
+        let currentLang = localStorage.getItem('ana4u_lang') || 'ar';
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('ana4u_lang', lang);
+
+            const isAr = (lang === 'ar');
+            document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+            document.documentElement.setAttribute('lang', isAr ? 'ar' : 'en');
+
+            const btnLabel = document.getElementById('langSwitchLabel');
+            if (btnLabel) {
+                btnLabel.innerText = isAr ? 'English' : 'العربية';
+            }
+
+            const arrows = document.querySelectorAll('.rtl-flip');
+            arrows.forEach(el => {
+                if (isAr) {
+                    el.classList.remove('fa-arrow-right');
+                    el.classList.add('fa-arrow-left');
+                } else {
+                    el.classList.remove('fa-arrow-left');
+                    el.classList.add('fa-arrow-right');
+                }
+            });
+
+            // Sync all internal links with active language param
+            document.querySelectorAll('a[href^="/"]').forEach(a => {
+                const href = a.getAttribute('href');
+                if (href && !href.startsWith('mailto:') && !href.startsWith('tel:') && !href.startsWith('#')) {
+                    const base = href.split('?')[0];
+                    a.setAttribute('href', `${base}?lang=${lang}`);
+                }
+            });
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const langParam = urlParams.get('lang');
+            const targetLang = (langParam === 'en' || langParam === 'ar') ? langParam : currentLang;
+            applyLanguage(targetLang);
+        });
+    </script>
+</body>
+</html>

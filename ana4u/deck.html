@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANA4U | Generative Engine Optimization (GEO) for SaaS - تصدر محركات البحث التوليدية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        
+        .ar-font {
+            font-family: 'Readex Pro', system-ui, sans-serif;
+            letter-spacing: 0 !important;
+        }
+
+        .en-font {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            letter-spacing: -0.015em;
+        }
+
+        .slide-container {
+            display: none;
+            opacity: 0;
+            transform: translateY(14px) scale(0.99);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide-container.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .top-en-panel {
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.45) 0%, rgba(15, 23, 42, 0.6) 100%);
+            border-bottom: 2px solid rgba(99, 102, 241, 0.3);
+            font-size: 1.05rem;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Enhanced English Readability */
+        .top-en-panel h1 {
+            font-size: clamp(2rem, 3.4vw, 2.75rem) !important;
+            line-height: 1.25 !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.02em !important;
+        }
+
+        .top-en-panel h3 {
+            font-size: clamp(1.45rem, 2.3vw, 2rem) !important;
+            line-height: 1.35 !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.015em !important;
+        }
+
+        .top-en-panel p.leading-relaxed,
+        .top-en-panel > p {
+            font-size: clamp(0.95rem, 1.25vw, 1.125rem) !important;
+            line-height: 1.7 !important;
+            color: #e2e8f0 !important;
+            font-weight: 400 !important;
+        }
+
+        .top-en-panel h5,
+        .top-en-panel h6 {
+            font-size: 0.975rem !important;
+            font-weight: 700 !important;
+            line-height: 1.4 !important;
+        }
+
+        .top-en-panel .grid p,
+        .top-en-panel .grid span.text-slate-400,
+        .top-en-panel .grid span.text-slate-300 {
+            font-size: 0.85rem !important;
+            line-height: 1.55 !important;
+            color: #cbd5e1 !important;
+        }
+
+        .top-en-panel ul li {
+            font-size: 0.925rem !important;
+            line-height: 1.65 !important;
+            color: #cbd5e1 !important;
+        }
+
+        .top-en-panel .text-\[10px\],
+        .top-en-panel .text-\[11px\] {
+            font-size: 0.825rem !important;
+            line-height: 1.45 !important;
+        }
+
+        .top-en-panel span.text-indigo-400,
+        .top-en-panel span.text-cyan-400,
+        .top-en-panel span.text-purple-400,
+        .top-en-panel span.text-amber-400,
+        .top-en-panel span.text-emerald-400 {
+            font-size: 0.85rem !important;
+            letter-spacing: 0.02em !important;
+        }
+
+        .bottom-ar-panel {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.6) 0%, rgba(30, 27, 75, 0.35) 100%);
+        }
+
+        @media print {
+            body {
+                background: #020617 !important;
+                color: #f8fafc !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .slide-container {
+                display: block !important;
+                opacity: 1 !important;
+                transform: none !important;
+                page-break-after: always;
+                margin-bottom: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white relative overflow-x-hidden en-font">
+
+    <!-- Ambient Glowing Lights -->
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[550px] bg-gradient-to-b from-indigo-600/15 via-purple-600/10 to-transparent rounded-full blur-[140px] pointer-events-none -z-10"></div>
+    <div class="fixed bottom-0 right-0 w-[550px] h-[550px] bg-indigo-900/15 rounded-full blur-[130px] pointer-events-none -z-10"></div>
+
+    <!-- Header Navigation -->
+    <header class="no-print border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-8 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 font-black text-lg">
+                <span>A</span>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="text-sm font-black text-white tracking-wider">ANA4U.COM</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">GEO Agency</span>
+                </div>
+                <p class="text-[11px] text-slate-400">Generative Engine Optimization for All Businesses & Brands</p>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center gap-2 sm:gap-4">
+            <div class="text-xs font-bold text-slate-300 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                <span id="currentSlideNum" class="text-indigo-400 font-black">1</span>
+                <span class="text-slate-500">/</span>
+                <span id="totalSlidesNum">8</span>
+            </div>
+
+            <!-- Back to Home -->
+            <a href="/" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition flex items-center gap-1.5" title="Back to Homepage">
+                <i class="fas fa-arrow-left text-cyan-400"></i>
+                <span class="hidden sm:inline">Main Site</span>
+            </a>
+
+            <!-- Email Contact -->
+            <a href="mailto:ana4u.com@gmail.com" class="px-3 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/40 border border-indigo-500/40 text-xs font-semibold text-indigo-300 transition flex items-center gap-1.5" title="Contact Us">
+                <i class="fas fa-envelope text-indigo-400"></i>
+                <span class="hidden md:inline">ana4u.com@gmail.com</span>
+            </a>
+
+            <!-- Print to PDF -->
+            <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition flex items-center gap-1.5" title="Export as PDF Document">
+                <i class="fas fa-file-pdf text-rose-400"></i>
+                <span class="hidden sm:inline">Export PDF</span>
+            </button>
+
+            <!-- Navigation Arrows -->
+            <div class="flex items-center gap-1">
+                <button onclick="prevSlide()" class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-indigo-600 border border-slate-800 text-slate-300 hover:text-white transition flex items-center justify-center text-xs">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button onclick="nextSlide()" class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-indigo-600 border border-slate-800 text-slate-300 hover:text-white transition flex items-center justify-center text-xs">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Deck Presentation Area -->
+    <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex items-center justify-center">
+
+        <!-- =================================================================== -->
+        <!-- SLIDE 1: Title & Overview -->
+        <!-- =================================================================== -->
+        <div class="slide-container active w-full" id="slide-1">
+            <div class="glass-panel rounded-3xl overflow-hidden shadow-2xl border border-indigo-500/20">
+                
+                <!-- TOP HALF: ENGLISH (LTR) -->
+                <div class="top-en-panel p-6 sm:p-10" dir="ltr">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-bold">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                            <span>ANA4U Growth for All Businesses & Brands</span>
+                        </div>
+                        <span class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                            <i class="fas fa-globe text-indigo-400"></i> English
+                        </span>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight mb-3">
+                        Generative Engine Optimization (GEO) for All Businesses
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                        How to get <strong>ChatGPT, Perplexity, Gemini, and Claude</strong> to cite, recommend, and prioritize your business when clients ask for solutions.
+                    </p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="text-[11px] text-indigo-400 font-bold block mb-0.5">ChatGPT Search</span>
+                            <span class="text-[10px] text-slate-400">Direct Vendor Recommendations</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="text-[11px] text-cyan-400 font-bold block mb-0.5">Perplexity AI</span>
+                            <span class="text-[10px] text-slate-400">Real-Time Cited Footnotes</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="text-[11px] text-purple-400 font-bold block mb-0.5">Google Gemini</span>
+                            <span class="text-[10px] text-slate-400">AI Overviews Feature Stacks</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="text-[11px] text-amber-400 font-bold block mb-0.5">Claude & Copilot</span>
+                            <span class="text-[10px] text-slate-400">Enterprise AI Trust Layer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM HALF: ARABIC (RTL) -->
+                <div class="bottom-ar-panel p-6 sm:p-10 ar-font" dir="rtl">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold">
+                            <i class="fas fa-sparkles text-amber-400"></i>
+                            <span>منصة ANA4U لنمو كافة الأنشطة والشركات والمتاجر</span>
+                        </div>
+                        <span class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                            <span>اللغة العربية</span> <i class="fas fa-globe text-cyan-400"></i>
+                        </span>
+                    </div>
+
+                    <h2 class="text-xl sm:text-2xl font-bold text-white leading-tight mb-3">
+                        تصدر محركات البحث التوليدية (GEO) لكافة الأنشطة والشركات
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+                        كيف تجعل <strong>ChatGPT و Perplexity و Gemini و Claude</strong> يرشحون نشاطك التجاري كخيار أول ومعتمد عند بحث العملاء؟
+                    </p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-right">
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="text-[11px] text-indigo-400 font-bold block mb-0.5">شات جي بي تي</span>
+                            <span class="text-[10px] text-slate-400">ترشيح مباشر للبرمجية</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="text-[11px] text-cyan-400 font-bold block mb-0.5">بيربليكسيتي AI</span>
+                            <span class="text-[10px] text-slate-400">استشهاد بروابط المصادر الحية</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="text-[11px] text-purple-400 font-bold block mb-0.5">جوجل جيميناي</span>
+                            <span class="text-[10px] text-slate-400">ظهور في النتيجة الذكية الملخصة</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="text-[11px] text-amber-400 font-bold block mb-0.5">كلود وكوبايلوت</span>
+                            <span class="text-[10px] text-slate-400">توثيق موثوقية الكيان الرقمي</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- SLIDE 2: The Problem & Market Shift -->
+        <!-- =================================================================== -->
+        <div class="slide-container w-full" id="slide-2">
+            <div class="glass-panel rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
+                
+                <!-- TOP: ENGLISH -->
+                <div class="top-en-panel p-6 sm:p-10" dir="ltr">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs uppercase tracking-wider font-extrabold text-rose-400 bg-rose-500/10 px-3 py-1 rounded-full border border-rose-500/20">
+                            The Market Disruption • Legacy Search is Broken
+                        </span>
+                        <span class="text-xs font-bold text-slate-400">English (LTR)</span>
+                    </div>
+
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">B2B Decision Makers No Longer Scroll Google 10 Blue Links</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+                        Over 45% of enterprise software buyers now ask generative AI directly for vendor recommendations. Traditional pay-per-click ad costs are skyrocketing while buyer skepticism toward sponsored ads reaches record highs.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-rose-500/20">
+                            <i class="fas fa-ban text-rose-400 text-sm mb-1"></i>
+                            <h5 class="text-xs font-bold text-white">Zero-Click AI Search</h5>
+                            <p class="text-[10px] text-slate-400">Buyers get synthesized answers without visiting Google search result pages.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-rose-500/20">
+                            <i class="fas fa-chart-line-down text-rose-400 text-sm mb-1"></i>
+                            <h5 class="text-xs font-bold text-white">Skyrocketing CAC</h5>
+                            <p class="text-[10px] text-slate-400">B2B paid search costs escalated 40% with diminishing close rates.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-amber-500/20">
+                            <i class="fas fa-eye-slash text-amber-400 text-sm mb-1"></i>
+                            <h5 class="text-xs font-bold text-white">The Invisibility Trap</h5>
+                            <p class="text-[10px] text-slate-400">If LLMs have zero structured knowledge of your SaaS, you are systematically excluded.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM: ARABIC -->
+                <div class="bottom-ar-panel p-6 sm:p-10 ar-font" dir="rtl">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs uppercase tracking-wider font-extrabold text-rose-400 bg-rose-500/10 px-3 py-1 rounded-full border border-rose-500/20">
+                            التحول الجذري في السوق • انهيار البحث التقليدي
+                        </span>
+                        <span class="text-xs font-bold text-slate-400">العربية (RTL)</span>
+                    </div>
+
+                    <h3 class="text-lg sm:text-xl font-black text-white mb-2">متخذو القرار والشركات لم يعودوا يبحثون في جوجل!</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+                        أكثر من 45% من مديري ومشتري البرمجيات يسألون ChatGPT و Perplexity مباشرة: <em>"ما هو أفضل برنامج لإدارة أعمالنا؟"</em>. الإعلانات الممولة تحرق الميزانيات، بينما ثقة المشترين في توصيات الذكاء الاصطناعي تفوق الإعلانات بـ 10 أضعاف.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-rose-500/20">
+                            <i class="fas fa-ban text-rose-400 text-sm mb-1"></i>
+                            <h5 class="text-xs font-bold text-white">إجابات الذكاء الاصطناعي الفورية</h5>
+                            <p class="text-[10px] text-slate-400">المشتري يكتفي بالملخص والتوصية المباشرة دون تصفح الروابط القديمة.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-rose-500/20">
+                            <i class="fas fa-chart-line-down text-rose-400 text-sm mb-1"></i>
+                            <h5 class="text-xs font-bold text-white">تضاعف تكلفة الاستحواذ</h5>
+                            <p class="text-[10px] text-slate-400">إعلانات البحث أصبحت باهظة ومعدلات التحويل في انخفاض مستمر.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-amber-500/20">
+                            <i class="fas fa-eye-slash text-amber-400 text-sm mb-1"></i>
+                            <h5 class="text-xs font-bold text-white">فخ الغياب الرقمي</h5>
+                            <p class="text-[10px] text-slate-400">إذا لم تكن مهيئاً للـ AI، فأنت تخسر أضخم الصفقات لصالح منافسيك يومياً.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- SLIDE 3: How AI Recommends SaaS -->
+        <!-- =================================================================== -->
+        <div class="slide-container w-full" id="slide-3">
+            <div class="glass-panel rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
+                
+                <!-- TOP: ENGLISH -->
+                <div class="top-en-panel p-6 sm:p-10" dir="ltr">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs uppercase tracking-wider font-extrabold text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                            Recommendation Architecture • The 3 AI Decision Pillars
+                        </span>
+                        <span class="text-xs font-bold text-slate-400">English (LTR)</span>
+                    </div>
+
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">How AI Engines Evaluate & Recommend SaaS</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+                        LLMs rely on structured retrieval-augmented generation (RAG) to recommend software solutions across three distinct criteria:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-indigo-500/30">
+                            <div class="text-indigo-400 font-black text-xs mb-1">01 • Machine Readability</div>
+                            <h5 class="text-xs font-bold text-white mb-1">`llms.txt` & Schema.org</h5>
+                            <p class="text-[10px] text-slate-400 leading-normal">Clean Markdown files and JSON-LD schemas allowing bots to ingest specs and pricing in milliseconds.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-purple-500/30">
+                            <div class="text-purple-400 font-black text-xs mb-1">02 • Entity Authority</div>
+                            <h5 class="text-xs font-bold text-white mb-1">Verified Knowledge Graphs</h5>
+                            <p class="text-[10px] text-slate-400 leading-normal">Verifying your brand across Wikidata, Crunchbase, and G2 to validate authentic corporate credibility.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-cyan-500/30">
+                            <div class="text-cyan-400 font-black text-xs mb-1">03 • Live Citation Network</div>
+                            <h5 class="text-xs font-bold text-white mb-1">RAG Context Seeding</h5>
+                            <p class="text-[10px] text-slate-400 leading-normal">High-density comparison tables and Reddit discussions that Perplexity and ChatGPT cite as proof points.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM: ARABIC -->
+                <div class="bottom-ar-panel p-6 sm:p-10 ar-font" dir="rtl">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs uppercase tracking-wider font-extrabold text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                            هندسة التوصية • الركائز الثلاث لخوارزميات الذكاء الاصطناعي
+                        </span>
+                        <span class="text-xs font-bold text-slate-400">العربية (RTL)</span>
+                    </div>
+
+                    <h3 class="text-lg sm:text-xl font-black text-white mb-2">كيف يختار الذكاء الاصطناعي ترشيح برمجيتك؟</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+                        تعتمد نماذج الـ LLM على تقنية البحث والاسترجاع اللحظي (RAG) لترشيح الأدوات وفق 3 معايير علمية صارمة:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-indigo-500/30">
+                            <div class="text-indigo-400 font-black text-xs mb-1">01 • المقروئية الآلية الفورية</div>
+                            <h5 class="text-xs font-bold text-white mb-1">ملف `llms.txt` والـ Schema</h5>
+                            <p class="text-[10px] text-slate-400 leading-normal">ملخص Markdown وكود برمجي منظم تفهم منه الروبوتات إمكانياتكم وأسعاركم فوراً.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-purple-500/30">
+                            <div class="text-purple-400 font-black text-xs mb-1">02 • توثيق الكيان الرقمي</div>
+                            <h5 class="text-xs font-bold text-white mb-1">قواعد البيانات المعرفية</h5>
+                            <p class="text-[10px] text-slate-400 leading-normal">توثيق البرمجية في Wikidata و Crunchbase و G2 لإثبات موثوقية الشركة ككيان حقيقي.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-cyan-500/30">
+                            <div class="text-cyan-400 font-black text-xs mb-1">03 • شبكة الاستشهاد الحية</div>
+                            <h5 class="text-xs font-bold text-white mb-1">بذر سياق التوصيات (RAG)</h5>
+                            <p class="text-[10px] text-slate-400 leading-normal">مقالات مقارنة غنية بالأرقام والجداول يقتبس منها ChatGPT و Perplexity كأدلة رسمية.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- SLIDE 4: Deliverables -->
+        <!-- =================================================================== -->
+        <div class="slide-container w-full" id="slide-4">
+            <div class="glass-panel rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
+                
+                <!-- TOP: ENGLISH -->
+                <div class="top-en-panel p-6 sm:p-10" dir="ltr">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs uppercase tracking-wider font-extrabold text-teal-400 bg-teal-500/10 px-3 py-1 rounded-full border border-teal-500/20">
+                            Service Scope • What ANA4U Delivers
+                        </span>
+                        <span class="text-xs font-bold text-slate-400">English (LTR)</span>
+                    </div>
+
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Turnkey GEO Execution for Your SaaS</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+                        A full-stack implementation engineered to place your software on the AI radar across all major conversational engines:
+                    </p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs font-black mb-2">1</span>
+                            <h5 class="text-xs font-bold text-white mb-1">AI Share of Voice Audit</h5>
+                            <p class="text-[10px] text-slate-400">30+ prompt benchmark testing across 4 LLMs.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="w-6 h-6 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs font-black mb-2">2</span>
+                            <h5 class="text-xs font-bold text-white mb-1">`llms.txt` Deployment</h5>
+                            <p class="text-[10px] text-slate-400">Standard & full knowledge repositories.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="w-6 h-6 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center text-xs font-black mb-2">3</span>
+                            <h5 class="text-xs font-bold text-white mb-1">Software Schema.org</h5>
+                            <p class="text-[10px] text-slate-400">JSON-LD data embedding prices & ratings.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-black mb-2">4</span>
+                            <h5 class="text-xs font-bold text-white mb-1">Citation Seeding</h5>
+                            <p class="text-[10px] text-slate-400">Comparison matrices & community authority feeds.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM: ARABIC -->
+                <div class="bottom-ar-panel p-6 sm:p-10 ar-font" dir="rtl">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs uppercase tracking-wider font-extrabold text-teal-400 bg-teal-500/10 px-3 py-1 rounded-full border border-teal-500/20">
+                            نطاق التنفيذ • ما تقدمه ANA4U لبرمجيتكم
+                        </span>
+                        <span class="text-xs font-bold text-slate-400">العربية (RTL)</span>
+                    </div>
+
+                    <h3 class="text-lg sm:text-xl font-black text-white mb-2">مخرجات الخدمة الشاملة خطوة بخطوة</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+                        تنفيذ متكامل يضع برمجيتكم على رادار محركات الذكاء الاصطناعي ويجعلها الخيار الموصى به:
+                    </p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-right">
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs font-black mb-2">1</span>
+                            <h5 class="text-xs font-bold text-white mb-1">فحص حصة الظهور (Audit)</h5>
+                            <p class="text-[10px] text-slate-400">اختبار 30 استفساراً حقيقياً للمشترين في 4 محركات.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="w-6 h-6 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs font-black mb-2">2</span>
+                            <h5 class="text-xs font-bold text-white mb-1">نشر ملفات `llms.txt`</h5>
+                            <p class="text-[10px] text-slate-400">الملف المختصر والموسع المخصص لروبوتات الـ AI.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="w-6 h-6 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center text-xs font-black mb-2">3</span>
+                            <h5 class="text-xs font-bold text-white mb-1">حقن كود Schema.org</h5>
+                            <p class="text-[10px] text-slate-400">بيانات مهيكلة توثق الباقات والأسعار والتقييم.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-black mb-2">4</span>
+                            <h5 class="text-xs font-bold text-white mb-1">بذر الاستشهاد والمقارنات</h5>
+                            <p class="text-[10px] text-slate-400">جداول المقارنة والتواجد في مجتمعات التقنية.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- SLIDE 5: Timeline -->
+        <!-- =================================================================== -->
+        <div class="slide-container w-full" id="slide-5">
+            <div class="glass-panel rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
+                
+                <!-- TOP: ENGLISH -->
+                <div class="top-en-panel p-6 sm:p-10" dir="ltr">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs uppercase tracking-wider font-extrabold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
+                            Roadmap • Compounding Inbound Results
+                        </span>
+                        <span class="text-xs font-bold text-slate-400">English (LTR)</span>
+                    </div>
+
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Results Timeline: Fast RAG Retrieval Cycles</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+                        Unlike traditional SEO which requires 6-12 months, real-time AI search engines index and cite new authoritative data within weeks:
+                    </p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+                        <div class="p-3 rounded-xl bg-slate-900/80 border-t-2 border-t-indigo-500 border border-slate-800">
+                            <span class="text-[11px] font-bold text-indigo-400 block mb-0.5">Weeks 1 - 2</span>
+                            <h6 class="text-xs font-bold text-white mb-1">Technical Ingestion</h6>
+                            <p class="text-[10px] text-slate-400">`llms.txt` deployed, GPTBot crawls & indexes platform features.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border-t-2 border-t-cyan-500 border border-slate-800">
+                            <span class="text-[11px] font-bold text-cyan-400 block mb-0.5">Weeks 3 - 5</span>
+                            <h6 class="text-xs font-bold text-white mb-1">Live Footnotes</h6>
+                            <p class="text-[10px] text-slate-400">Perplexity & ChatGPT cite software links in live search answers.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border-t-2 border-t-purple-500 border border-slate-800">
+                            <span class="text-[11px] font-bold text-purple-400 block mb-0.5">Weeks 6 - 8</span>
+                            <h6 class="text-xs font-bold text-white mb-1">Direct Recommendation</h6>
+                            <p class="text-[10px] text-slate-400">Ranked in top 3 solutions for buyer discovery queries.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border-t-2 border-t-emerald-500 border border-slate-800">
+                            <span class="text-[11px] font-bold text-emerald-400 block mb-0.5">Month 3+</span>
+                            <h6 class="text-xs font-bold text-white mb-1">Brand Dominance</h6>
+                            <p class="text-[10px] text-slate-400">Self-driving inbound acquisition pipeline with zero ad spend.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM: ARABIC -->
+                <div class="bottom-ar-panel p-6 sm:p-10 ar-font" dir="rtl">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs uppercase tracking-wider font-extrabold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
+                            خارطة طريق النتائج • سرعة استجابة محركات الـ RAG
+                        </span>
+                        <span class="text-xs font-bold text-slate-400">العربية (RTL)</span>
+                    </div>
+
+                    <h3 class="text-lg sm:text-xl font-black text-white mb-2">متى تبدأ النتائج الملموسة بالظهور؟</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+                        مقارنة بالـ SEO التقليدي الذي يستغرق سنة، تقنية RAG الحية في الذكاء الاصطناعي تجلب النتائج خلال أسابيع معدودة:
+                    </p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-right">
+                        <div class="p-3 rounded-xl bg-slate-900/80 border-t-2 border-t-indigo-500 border border-slate-800">
+                            <span class="text-[11px] font-bold text-indigo-400 block mb-0.5">الأسبوع 1 - 2</span>
+                            <h6 class="text-xs font-bold text-white mb-1">التهيئة التقنية والزحف</h6>
+                            <p class="text-[10px] text-slate-400">نشر `llms.txt` وزحف روبوتات الذكاء الاصطناعي لفهم النشاط.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border-t-2 border-t-cyan-500 border border-slate-800">
+                            <span class="text-[11px] font-bold text-cyan-400 block mb-0.5">الأسبوع 3 - 5</span>
+                            <h6 class="text-xs font-bold text-white mb-1">ظهور روابط الاستشهاد</h6>
+                            <p class="text-[10px] text-slate-400">بدء ذكر اسم البرمجية ورابطها كمصدر في Perplexity و ChatGPT.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border-t-2 border-t-purple-500 border border-slate-800">
+                            <span class="text-[11px] font-bold text-purple-400 block mb-0.5">الأسبوع 6 - 8</span>
+                            <h6 class="text-xs font-bold text-white mb-1">الترشيح المباشر المستمر</h6>
+                            <p class="text-[10px] text-slate-400">تصبح البرمجية ضمن أول 3 خيارات يرشحها الـ AI للعملاء.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border-t-2 border-t-emerald-500 border border-slate-800">
+                            <span class="text-[11px] font-bold text-emerald-400 block mb-0.5">الشهر 3 فما بعده</span>
+                            <h6 class="text-xs font-bold text-white mb-1">الريادة والتدفق المستمر</h6>
+                            <p class="text-[10px] text-slate-400">ترسيخ الكيان وتدفق عملاء الشركات المؤهلين بدون إعلانات.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- SLIDE 6: Packages & Pricing -->
+        <!-- =================================================================== -->
+        <div class="slide-container w-full" id="slide-6">
+            <div class="glass-panel rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
+                
+                <!-- TOP: ENGLISH -->
+                <div class="top-en-panel p-6 sm:p-10" dir="ltr">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs uppercase tracking-wider font-extrabold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+                            Investment Plans • High ROI Packages
+                        </span>
+                        <span class="text-xs font-bold text-slate-400">English (LTR)</span>
+                    </div>
+
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-4">Transparent Pricing for Measurable SaaS Growth</h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+                            <div class="flex items-center justify-between mb-2">
+                                <h5 class="text-sm font-bold text-white">Foundation Setup</h5>
+                                <span class="text-xs font-extrabold text-indigo-400">$1,850 (or 3 Milestones: $550 ➔ $750 ➔ $550)</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mb-3">Complete technical & schema architecture. Trackable via Autonomous AI Agent Portal.</p>
+                            <ul class="text-[11px] text-slate-300 space-y-1">
+                                <li>✓ 30 Prompt Baseline Audit & Competitor Gap Analysis</li>
+                                <li>✓ Authoring & Publishing `llms.txt` & `llms-full.txt`</li>
+                                <li>✓ Full `SoftwareApplication` JSON-LD Schema Integration</li>
+                                <li>✓ Entity Linking across Crunchbase & SaaS directories</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-indigo-950/60 to-slate-900 border-2 border-indigo-500/60">
+                            <div class="flex items-center justify-between mb-2">
+                                <h5 class="text-sm font-bold text-white">Monthly AI Dominance</h5>
+                                <span class="text-xs font-extrabold text-emerald-400">$1,450 / Month</span>
+                            </div>
+                            <p class="text-[11px] text-indigo-300 mb-3">Ongoing citation seeding and share-of-voice expansion.</p>
+                            <ul class="text-[11px] text-slate-300 space-y-1">
+                                <li>✓ <strong>All Foundation Setup features included</strong></li>
+                                <li>✓ Monthly comparison matrix articles engineered for LLM citation</li>
+                                <li>✓ Community authority seeding (Reddit, Quora, SaaS forums)</li>
+                                <li>✓ Monthly AI Share of Voice tracking across 4 engines</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM: ARABIC -->
+                <div class="bottom-ar-panel p-6 sm:p-10 ar-font" dir="rtl">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs uppercase tracking-wider font-extrabold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+                            باقات الاستثمار • عائد استثماري مضاعف
+                        </span>
+                        <span class="text-xs font-bold text-slate-400">العربية (RTL)</span>
+                    </div>
+
+                    <h3 class="text-lg sm:text-xl font-black text-white mb-4">باقات واضحة لنمو برمجيتكم في عصر الذكاء الاصطناعي</h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+                            <div class="flex items-center justify-between mb-2">
+                                <h5 class="text-sm font-bold text-white">باقة التأسيس المعرفي</h5>
+                                <span class="text-xs font-extrabold text-indigo-400">1,850$ (أو 3 دفعات: 550$ ➔ 750$ ➔ 550$)</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mb-3">التهيئة البرمجية الكاملة مع إمكانية التتبع اللحظي عبر وكيل الـ AI الآلي.</p>
+                            <ul class="text-[11px] text-slate-300 space-y-1">
+                                <li>✓ فحص وتدقيق 30 استفساراً ومقارنة المنافسين في 4 محركات.</li>
+                                <li>✓ بناء ونشر ملفات `llms.txt` و `llms-full.txt` الرسمية.</li>
+                                <li>✓ حقن كود Schema.org كامل موثق بالأسعار والميزات.</li>
+                                <li>✓ توثيق الكيان الرقمي في Crunchbase ومنصات التقنية.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-indigo-950/60 to-slate-900 border-2 border-indigo-500/60">
+                            <div class="flex items-center justify-between mb-2">
+                                <h5 class="text-sm font-bold text-white">باقة الهيمنة والنمو الشهري</h5>
+                                <span class="text-xs font-extrabold text-emerald-400">1,450$ شهرياً</span>
+                            </div>
+                            <p class="text-[11px] text-indigo-300 mb-3">بذر الاستشهاد المستمر ومضاعفة حصة الترشيحات.</p>
+                            <ul class="text-[11px] text-slate-300 space-y-1">
+                                <li>✓ <strong>جميع ميزات باقة التأسيس مشمولة مجاناً.</strong></li>
+                                <li>✓ نشر مقالات مقارنة شهرية غنية بالجداول لاقتباس الـ AI.</li>
+                                <li>✓ بذر التوصيات في مجتمعات Reddit و Quora المتخصصة.</li>
+                                <li>✓ تقرير شهري مصور لحصة الظهور ونسبة ترشيح البرمجية.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- SLIDE 7: Live Standards Benchmark -->
+        <!-- =================================================================== -->
+        <div class="slide-container w-full" id="slide-7">
+            <div class="glass-panel rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
+                
+                <!-- TOP: ENGLISH -->
+                <div class="top-en-panel p-6 sm:p-10" dir="ltr">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs uppercase tracking-wider font-extrabold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
+                            Production Standards • Proof of Engineering
+                        </span>
+                        <span class="text-xs font-bold text-slate-400">English (LTR)</span>
+                    </div>
+
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">The ANA4U Technical Implementation Standard</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+                        We deploy compliant, next-generation machine-readable assets verified across OpenAI, Anthropic, and Perplexity standards:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="text-xs font-bold text-cyan-400 block mb-1">Standard 1: `llms.txt`</span>
+                            <p class="text-[10px] text-slate-300">Concise Markdown file serving core feature summaries and capability declarations for zero-latency LLM parsing.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="text-xs font-bold text-purple-400 block mb-1">Standard 2: `llms-full.txt`</span>
+                            <p class="text-[10px] text-slate-300">Deep knowledge base including competitor 'vs' comparison matrices, FAQs, and integration schemas.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="text-xs font-bold text-emerald-400 block mb-1">Standard 3: AI Crawler Access</span>
+                            <p class="text-[10px] text-slate-300">Robots.txt permissions configured specifically for GPTBot, PerplexityBot, ClaudeBot, and Google-Extended.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM: ARABIC -->
+                <div class="bottom-ar-panel p-6 sm:p-10 ar-font" dir="rtl">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs uppercase tracking-wider font-extrabold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
+                            المعايير التقنية • الجاهزية وإثبات التنفيذ
+                        </span>
+                        <span class="text-xs font-bold text-slate-400">العربية (RTL)</span>
+                    </div>
+
+                    <h3 class="text-lg sm:text-xl font-black text-white mb-2">معايير ANA4U المعتمدة للذكاء الاصطناعي</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+                        نقوم بتطبيق أحدث المعايير البرمجية المتوافقة رسمياً مع أنظمة OpenAI و Anthropic و Perplexity العالمية:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="text-xs font-bold text-cyan-400 block mb-1">المعيار 1: ملف `llms.txt`</span>
+                            <p class="text-[10px] text-slate-300">ملف Markdown نقي يقرأه الذكاء الاصطناعي لفهم ميزات برمجيتكم في جزء من الثانية.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="text-xs font-bold text-purple-400 block mb-1">المعيار 2: ملف `llms-full.txt`</span>
+                            <p class="text-[10px] text-slate-300">قاعدة معرفة موسعة تتضمن جداول المقارنة العميقة مع المنافسين والأسئلة الشائعة.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <span class="text-xs font-bold text-emerald-400 block mb-1">المعيار 3: تصاريح الـ AI Bots</span>
+                            <p class="text-[10px] text-slate-300">تهيئة robots.txt المخصصة للسماح الفوري لـ GPTBot و PerplexityBot بالزحف والأرشفة.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- SLIDE 8: Call to Action -->
+        <!-- =================================================================== -->
+        <div class="slide-container w-full" id="slide-8">
+            <div class="glass-panel rounded-3xl overflow-hidden shadow-2xl border border-indigo-500/30">
+                
+                <!-- TOP: ENGLISH -->
+                <div class="top-en-panel p-6 sm:p-10 text-center" dir="ltr">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-white text-xl mx-auto mb-3 shadow-lg shadow-cyan-500/20">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <span class="text-xs uppercase tracking-wider font-extrabold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
+                        Next Steps • Launch Within 48 Hours
+                    </span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mt-2 mb-2">Ready to Dominate AI Search Recommendations?</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto mb-4 leading-relaxed">
+                        Schedule your complimentary 15-minute AI Share of Voice Audit. We analyze your software against top competitors across 30 prompt scenarios.
+                    </p>
+                    <a href="mailto:ana4u.com@gmail.com" class="px-8 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg transition inline-flex items-center gap-2">
+                        <span>Book Your Free AI Audit at ana4u.com@gmail.com</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- BOTTOM: ARABIC -->
+                <div class="bottom-ar-panel p-6 sm:p-10 text-center ar-font" dir="rtl">
+                    <span class="text-xs uppercase tracking-wider font-extrabold text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                        الخطوة التالية • الانطلاق خلال 48 ساعة
+                    </span>
+                    <h3 class="text-lg sm:text-xl font-black text-white mt-2 mb-2">هل أنت مستعد لتصدر إجابات الذكاء الاصطناعي قبل منافسيك؟</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto mb-4 leading-relaxed">
+                        احجز جلسة التدقيق المعرفي المجانية لبرمجيتكم (15 دقيقة). نقوم بفحص ظهوركم أمام منافسيكم في 30 استفساراً حقيقياً في ChatGPT و Perplexity.
+                    </p>
+                    <a href="mailto:ana4u.com@gmail.com" class="px-8 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg transition inline-flex items-center gap-2">
+                        <span>احجز فحص برمجيتك عبر ana4u.com@gmail.com</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Controls -->
+    <footer class="no-print border-t border-slate-800/80 bg-slate-950/80 backdrop-blur-md px-4 sm:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Use Keyboard Arrows <strong>(← / →)</strong> to Navigate Slides</span>
+        </div>
+
+        <!-- Dots -->
+        <div class="flex items-center gap-1.5" id="slideDots"></div>
+
+        <div class="text-[11px] text-slate-400 font-mono flex items-center gap-2">
+            <span>ANA4U GEO Engine &copy; 2026</span>
+            <span>•</span>
+            <a href="mailto:ana4u.com@gmail.com" class="text-indigo-400 hover:underline">ana4u.com@gmail.com</a>
+        </div>
+    </footer>
+
+    <!-- Interactive Navigation Engine -->
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 8;
+
+        function updateSlideView() {
+            for (let i = 1; i <= totalSlides; i++) {
+                const el = document.getElementById(`slide-${i}`);
+                if (el) el.classList.remove('active');
+            }
+            const activeEl = document.getElementById(`slide-${currentSlide}`);
+            if (activeEl) activeEl.classList.add('active');
+            document.getElementById('currentSlideNum').innerText = currentSlide;
+            renderDots();
+        }
+
+        function nextSlide() {
+            currentSlide = currentSlide < totalSlides ? currentSlide + 1 : 1;
+            updateSlideView();
+        }
+
+        function prevSlide() {
+            currentSlide = currentSlide > 1 ? currentSlide - 1 : totalSlides;
+            updateSlideView();
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            updateSlideView();
+        }
+
+        function renderDots() {
+            const container = document.getElementById('slideDots');
+            container.innerHTML = '';
+            for (let i = 1; i <= totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.onclick = () => goToSlide(i);
+                dot.className = `w-2.5 h-2.5 rounded-full transition-all ${i === currentSlide ? 'bg-indigo-500 w-6' : 'bg-slate-800 hover:bg-slate-700'}`;
+                container.appendChild(dot);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        document.getElementById('totalSlidesNum').innerText = totalSlides;
+        renderDots();
+    </script>
+</body>
+</html>

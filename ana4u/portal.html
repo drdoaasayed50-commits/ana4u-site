@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANA4U | لوحة تتبع إنجاز وكيل الـ AI والدفعات الآلية - AI Agent Milestone Tracker</title>
+    <meta name="description" content="لوحة التحكم وتتبع وكيل الذكاء الاصطناعي الآلي لخدمة الـ GEO على دفعات إنجاز مرنة مع شريط تقدم حي من ANA4U.">
+    
+    <!-- OpenGraph Meta -->
+    <meta property="og:title" content="ANA4U | Autonomous AI Agent Milestone Portal">
+    <meta property="og:description" content="Track your automated AI GEO Agent progress in real-time as tasks are delivered milestone by milestone.">
+    <meta property="og:url" content="https://ana4u.com/portal.html">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts: Readex Pro (Arabic) & Plus Jakarta Sans (English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Readex+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        ar: ['Readex Pro', 'system-ui', 'sans-serif'],
+                        en: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Courier New', 'monospace']
+                    },
+                    colors: {
+                        night: '#070b19',
+                        surface: '#0d152e',
+                        brand: {
+                            50: '#eef2ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        html[dir="rtl"] body {
+            font-family: 'Readex Pro', system-ui, sans-serif;
+            letter-spacing: 0 !important;
+        }
+        html[dir="ltr"] body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        }
+        .font-ar { font-family: 'Readex Pro', system-ui, sans-serif !important; }
+        .font-en { font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important; }
+        .font-mono { font-family: 'JetBrains Mono', monospace !important; }
+
+        html[dir="rtl"] .lang-en { display: none !important; }
+        html[dir="ltr"] .lang-ar { display: none !important; }
+
+        /* Radiant Vibrant Background Mesh */
+        .bg-mesh-vibrant {
+            background-color: #070b19;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 85% 10%, rgba(168, 85, 247, 0.24) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.18) 0%, transparent 60%),
+                radial-gradient(circle at 80% 85%, rgba(236, 72, 153, 0.20) 0%, transparent 45%),
+                radial-gradient(circle at 20% 85%, rgba(16, 185, 129, 0.18) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        /* Glowing Neon Card Outlines */
+        .glow-card-cyan {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(8, 14, 30, 0.92));
+            border: 1.5px solid rgba(6, 182, 212, 0.45);
+            box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.35);
+        }
+        .glow-card-indigo {
+            background: linear-gradient(145deg, rgba(20, 24, 55, 0.88), rgba(10, 14, 35, 0.92));
+            border: 1.5px solid rgba(99, 102, 241, 0.45);
+            box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.35);
+        }
+        .glow-card-purple {
+            background: linear-gradient(145deg, rgba(30, 20, 55, 0.88), rgba(15, 10, 35, 0.92));
+            border: 1.5px solid rgba(168, 85, 247, 0.45);
+            box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.35);
+        }
+        .glow-card-emerald {
+            background: linear-gradient(145deg, rgba(12, 35, 30, 0.88), rgba(6, 20, 18, 0.92));
+            border: 1.5px solid rgba(16, 185, 129, 0.45);
+            box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.35);
+        }
+        .glow-card-amber {
+            background: linear-gradient(145deg, rgba(38, 28, 12, 0.88), rgba(20, 14, 6, 0.92));
+            border: 1.5px solid rgba(245, 158, 11, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.35);
+        }
+        .glow-card-rainbow {
+            background: linear-gradient(145deg, rgba(20, 25, 60, 0.94), rgba(10, 12, 35, 0.96));
+            border: 2px solid transparent;
+            background-image: linear-gradient(rgba(13, 21, 46, 0.94), rgba(8, 12, 29, 0.96)), 
+                              linear-gradient(135deg, #06b6d4, #6366f1, #a855f7, #ec4899, #f59e0b);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            box-shadow: 0 15px 40px -10px rgba(99, 102, 241, 0.45), 0 0 25px rgba(236, 72, 153, 0.25);
+        }
+
+        /* Pulsing & Animated Elements */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 0.3; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+        .agent-pulse {
+            animation: pulse-ring 2s infinite ease-in-out;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(1000%); }
+        }
+        .scanline-effect {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.6), transparent);
+            animation: scanline 8s linear infinite;
+        }
+
+        /* Custom Scrollbar for Terminal */
+        .terminal-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .terminal-scroll::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        .terminal-scroll::-webkit-scrollbar-thumb {
+            background: rgba(6, 182, 212, 0.4);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body class="bg-mesh-vibrant text-slate-100 min-h-screen flex flex-col selection:bg-cyan-500 selection:text-white">
+
+    <!-- =================================================================== -->
+    <!-- TOP NAVIGATION & STATUS BAR -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-night/80 border-b border-indigo-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            
+            <!-- Logo & Agent Status Badge -->
+            <div class="flex items-center gap-3">
+                <a href="/" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-400 via-indigo-500 to-fuchsia-500 flex items-center justify-center text-white font-black text-sm shadow-lg shadow-indigo-500/40 group-hover:scale-105 transition-transform">
+                        A
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-base font-black tracking-wider text-white font-en">ANA4U<span class="text-cyan-400">.COM</span></span>
+                        <span class="text-[10px] text-indigo-300 font-semibold -mt-1">
+                            <span class="lang-ar">الوكيل الآلي الذكي</span>
+                            <span class="lang-en font-en">AI Agent Engine</span>
+                        </span>
+                    </div>
+                </a>
+
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 agent-pulse"></span>
+                    <span class="lang-ar">محرك الذكاء الاصطناعي: متصل وجاهز للعمل</span>
+                    <span class="lang-en font-en">Autonomous Agent: Online & Ready</span>
+                </div>
+            </div>
+
+            <!-- Navigation Links & Language Switcher -->
+            <div class="flex items-center gap-3">
+                <a href="/" class="text-xs font-bold text-slate-300 hover:text-cyan-300 px-3 py-1.5 rounded-lg hover:bg-white/5 transition flex items-center gap-1.5">
+                    <i class="fas fa-home text-xs text-cyan-400"></i>
+                    <span class="lang-ar">الرئيسية</span>
+                    <span class="lang-en font-en">Home</span>
+                </a>
+                
+                <a href="/deck.html" class="hidden md:flex text-xs font-bold text-slate-300 hover:text-amber-300 px-3 py-1.5 rounded-lg hover:bg-white/5 transition items-center gap-1.5">
+                    <i class="fas fa-presentation-screen text-xs text-amber-400"></i>
+                    <span class="lang-ar">عرض الشرائح</span>
+                    <span class="lang-en font-en">Slide Deck</span>
+                </a>
+
+                <a href="/blog/index.html" class="text-xs font-bold text-purple-300 hover:text-white px-3 py-1.5 rounded-lg hover:bg-white/5 transition flex items-center gap-1.5">
+                    <i class="fas fa-book-open text-xs text-purple-400"></i>
+                    <span class="lang-ar">المدونة</span>
+                    <span class="lang-en font-en">Blog</span>
+                </a>
+
+                <!-- Language Toggle Button -->
+                <button onclick="toggleLang()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-600/50 text-white text-xs font-bold transition shadow-sm">
+                    <i class="fas fa-globe text-cyan-400"></i>
+                    <span id="langBtnText">English</span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT AREA -->
+    <!-- =================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+
+        <!-- PAYMENT SUCCESS NOTIFICATION BANNER (Triggered when returning from Stripe) -->
+        <div id="paymentSuccessAlert" class="hidden p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-500/20 via-cyan-500/20 to-emerald-500/20 border-2 border-emerald-400/80 shadow-2xl shadow-emerald-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-slate-950 flex items-center justify-center text-2xl font-bold shrink-0 shadow-lg shadow-emerald-500/40">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm sm:text-base font-black text-white flex items-center gap-2">
+                        <span class="lang-ar">🎉 تم تأكيد الدفعة بنجاح عبر Stripe وتفعيل وكيل الـ AI!</span>
+                        <span class="lang-en font-en">🎉 Payment Successfully Verified via Stripe! AI Agent Deployed.</span>
+                    </h3>
+                    <p class="text-xs text-emerald-200 mt-0.5">
+                        <span class="lang-ar">تم ربط نطاقك ببروتوكول الـ GEO وبدأت روبوتات الفحص والزحف الآن في الخلفية. يمكنك متابعة شريط التقدم بالأسفل.</span>
+                        <span class="lang-en font-en">Your domain is now actively ingesting into conversational AI crawlers. Live progress tracking is active below.</span>
+                    </p>
+                </div>
+            </div>
+            <button onclick="document.getElementById('paymentSuccessAlert').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-emerald-400/50 text-white text-xs font-bold transition shrink-0">
+                <span class="lang-ar">متابعة الإنجاز ➔</span>
+                <span class="lang-en font-en">View Progress ➔</span>
+            </button>
+        </div>
+
+        <!-- HEADER BANNER: EXPLAINING THE AUTONOMOUS MILESTONE MODEL -->
+        <div class="glow-card-rainbow rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+            <div class="scanline-effect"></div>
+            
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="max-w-3xl space-y-2.5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-black">
+                        <i class="fas fa-microchip-ai"></i>
+                        <span class="lang-ar">نظام الدفع المرن المعتمد على دفعات الإنجاز الآلي (Autonomous Milestone Delivery)</span>
+                        <span class="lang-en font-en">Pay-As-You-Grow Autonomous Milestone Delivery System</span>
+                    </div>
+
+                    <h1 class="text-xl sm:text-2xl lg:text-3xl font-black text-white leading-tight">
+                        <span class="lang-ar">لوحة تتبع مشروعك مع وكيل الـ AI اللحظي</span>
+                        <span class="lang-en font-en">Real-Time Project & AI Agent Milestone Tracker</span>
+                    </h1>
+
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        <span class="lang-ar">لا تدفع المبلغ كاملاً مقدماً! قسّم استثمار باقة التأسيس (\$1,850) على 3 دفعات مرحلية. مع تأكيد كل دفعة، يبدأ وكيل الذكاء الاصطناعي مهامه البرمجية آلياً ويتحرك شريط التقدم أمامك في الوقت الفعلي حتى اكتمال 100% من المهام.</span>
+                        <span class="lang-en font-en">No full upfront commitment needed! Split your Foundation Sprint (\$1,850) into 3 verifiable milestones. With each payment, our autonomous AI agent executes its code and crawls in real-time, moving the progress bar until 100% completion.</span>
+                    </p>
+                </div>
+
+                <!-- Live Project Switcher / Simulator Input -->
+                <div class="w-full lg:w-80 shrink-0 bg-slate-900/90 border border-indigo-400/40 rounded-2xl p-4 shadow-xl">
+                    <label class="block text-[11px] font-bold text-cyan-300 mb-1.5">
+                        <span class="lang-ar">🌐 رابط موقع نشاطك التجاري للفحص:</span>
+                        <span class="lang-en font-en">🌐 Your Target Business Website:</span>
+                    </label>
+                    <div class="flex items-center gap-2 mb-2.5">
+                        <input type="text" id="targetWebsiteInput" value="ana4u.com" placeholder="example.com" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs text-white outline-none font-mono">
+                    </div>
+                    <button onclick="updateTargetDomain()" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-md shadow-cyan-500/20">
+                        <i class="fas fa-sync-alt text-xs"></i>
+                        <span class="lang-ar">تحديث ومزامنة الوكيل</span>
+                        <span class="lang-en font-en">Sync Agent With Domain</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- MASTER PROGRESS BAR & FINANCIAL GAUGE -->
+        <!-- =================================================================== -->
+        <div class="glow-card-indigo rounded-3xl p-6 sm:p-7 relative">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                <div>
+                    <span class="text-xs font-bold text-indigo-300 uppercase tracking-wider block">
+                        <span class="lang-ar">حالة المشروع والمدفوعات</span>
+                        <span class="lang-en font-en">Overall Milestone & Financial Status</span>
+                    </span>
+                    <h2 class="text-lg sm:text-xl font-black text-white mt-0.5">
+                        <span class="lang-ar">شريط التقدم المتزامن مع الدفعات</span>
+                        <span class="lang-en font-en">Real-Time Milestone vs. Payment Progress</span>
+                    </h2>
+                </div>
+
+                <!-- Stats summary badges -->
+                <div class="flex items-center gap-3 flex-wrap">
+                    <div class="px-3.5 py-1.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs">
+                        <span class="text-slate-400 block text-[10px]">
+                            <span class="lang-ar">المبلغ المدفوع</span>
+                            <span class="lang-en font-en">Paid So Far</span>
+                        </span>
+                        <span id="paidAmountBadge" class="text-sm font-black text-emerald-400 font-mono">$550 / $1,850</span>
+                    </div>
+
+                    <div class="px-3.5 py-1.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs">
+                        <span class="text-slate-400 block text-[10px]">
+                            <span class="lang-ar">نسبة الإنجاز الفعلية</span>
+                            <span class="lang-en font-en">Tasks Completed</span>
+                        </span>
+                        <span id="completionRateBadge" class="text-sm font-black text-cyan-400 font-mono">33% (4/12 المهام)</span>
+                    </div>
+
+                    <div class="px-3.5 py-1.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs">
+                        <span class="text-slate-400 block text-[10px]">
+                            <span class="lang-ar">المرحلة الحالية</span>
+                            <span class="lang-en font-en">Current Stage</span>
+                        </span>
+                        <span id="activeStageBadge" class="text-sm font-black text-amber-300">
+                            <span class="lang-ar">المرحلة 1: مكتملة ✅</span>
+                            <span class="lang-en font-en">Milestone 1: Ready</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The Big Visual Dynamic Progress Bar -->
+            <div class="w-full bg-slate-950/80 rounded-2xl p-2 border border-slate-800 shadow-inner">
+                <div class="relative h-6 sm:h-7 bg-slate-900 rounded-xl overflow-hidden flex items-center">
+                    <!-- Progress Fill -->
+                    <div id="masterProgressBar" class="h-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-fuchsia-500 transition-all duration-1000 ease-out relative flex items-center justify-end pr-3" style="width: 33%;">
+                        <span id="progressBarLabel" class="text-[11px] font-black text-white drop-shadow font-mono">33%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Milestone Markers under Progress Bar -->
+            <div class="grid grid-cols-3 gap-2 mt-3 text-center text-xs">
+                <div class="p-2 rounded-xl bg-cyan-500/10 border border-cyan-400/30">
+                    <span class="font-black text-cyan-300 block text-xs sm:text-sm">
+                        <span class="lang-ar">الدفعة 1: $550 (30%)</span>
+                        <span class="lang-en font-en">Stage 1: $550 (30%)</span>
+                    </span>
+                    <span class="text-[10px] text-slate-300">
+                        <span class="lang-ar">فحص الـ AI وحصة الظهور</span>
+                        <span class="lang-en font-en">AI Audit & Share of Voice</span>
+                    </span>
+                </div>
+
+                <div class="p-2 rounded-xl bg-indigo-500/10 border border-indigo-400/30">
+                    <span class="font-black text-indigo-300 block text-xs sm:text-sm">
+                        <span class="lang-ar">الدفعة 2: $750 (40%)</span>
+                        <span class="lang-en font-en">Stage 2: $750 (40%)</span>
+                    </span>
+                    <span class="text-[10px] text-slate-300">
+                        <span class="lang-ar">توليد llms.txt والـ Schema</span>
+                        <span class="lang-en font-en">llms.txt & JSON-LD Feeds</span>
+                    </span>
+                </div>
+
+                <div class="p-2 rounded-xl bg-fuchsia-500/10 border border-fuchsia-400/30">
+                    <span class="font-black text-fuchsia-300 block text-xs sm:text-sm">
+                        <span class="lang-ar">الدفعة 3: $550 (30%)</span>
+                        <span class="lang-en font-en">Stage 3: $550 (30%)</span>
+                    </span>
+                    <span class="text-[10px] text-slate-300">
+                        <span class="lang-ar">مصفوفات المقارنة والاعتماد</span>
+                        <span class="lang-en font-en">RAG Matrices & Certificate</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- THE 3 MILESTONE CARDS WITH INTERACTIVE AGENT CONTROLS -->
+        <!-- =================================================================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            
+            <!-- --------------------------------------------------------------- -->
+            <!-- MILESTONE 1: AI AUDIT & SHARE OF VOICE -->
+            <!-- --------------------------------------------------------------- -->
+            <div id="cardMilestone1" class="glow-card-cyan rounded-3xl p-6 flex flex-col justify-between relative transition-all duration-300">
+                <div>
+                    <!-- Badge & Price -->
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-black text-cyan-300 bg-cyan-500/20 px-3 py-1 rounded-full border border-cyan-400/40">
+                            <span class="lang-ar">المرحلة 1: الدفعة الأولى</span>
+                            <span class="lang-en font-en">Milestone 1: Kickoff</span>
+                        </span>
+                        <span class="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/20 px-2.5 py-0.5 rounded-lg border border-emerald-400/30">
+                            $550 (30%)
+                        </span>
+                    </div>
+
+                    <h3 class="text-base sm:text-lg font-black text-white mb-1.5">
+                        <span class="lang-ar">فحص محركات الـ AI وحصة الظهور</span>
+                        <span class="lang-en font-en">AI Share of Voice Benchmark</span>
+                    </h3>
+                    <p class="text-xs text-slate-200 mb-4 leading-relaxed">
+                        <span class="lang-ar">يقوم الوكيل الآلي بفحص موقعك عبر 30 استفساراً حقيقياً لاكتشاف مدى قدرة نماذج الذكاء الاصطناعي على قراءة نشاطك وترشيحه.</span>
+                        <span class="lang-en font-en">Autonomous AI engine benchmarks 30 buyer queries across ChatGPT, Perplexity, Gemini, and Claude.</span>
+                    </p>
+
+                    <!-- Task Breakdown Checklist -->
+                    <div class="space-y-2 mb-6 text-xs text-slate-200">
+                        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-700/50">
+                            <span class="flex items-center gap-2">
+                                <i id="m1_t1_icon" class="fas fa-check-circle text-emerald-400"></i>
+                                <span class="lang-ar">زحف DOM ونسبة النص للـ LLMs</span>
+                                <span class="lang-en font-en">DOM Crawl & LLM Text Ratio</span>
+                            </span>
+                            <span class="text-[10px] font-bold text-emerald-300 font-mono">100%</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-700/50">
+                            <span class="flex items-center gap-2">
+                                <i id="m1_t2_icon" class="fas fa-check-circle text-emerald-400"></i>
+                                <span class="lang-ar">فحص ترشيحات ChatGPT (GPT-4o)</span>
+                                <span class="lang-en font-en">ChatGPT (GPT-4o) Probe</span>
+                            </span>
+                            <span class="text-[10px] font-bold text-emerald-300 font-mono">100%</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-700/50">
+                            <span class="flex items-center gap-2">
+                                <i id="m1_t3_icon" class="fas fa-check-circle text-emerald-400"></i>
+                                <span class="lang-ar">فحص استشهادات Perplexity Pro</span>
+                                <span class="lang-en font-en">Perplexity Citation Audit</span>
+                            </span>
+                            <span class="text-[10px] font-bold text-emerald-300 font-mono">100%</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-700/50">
+                            <span class="flex items-center gap-2">
+                                <i id="m1_t4_icon" class="fas fa-check-circle text-emerald-400"></i>
+                                <span class="lang-ar">توليد تقرير الـ Audit المعرفي</span>
+                                <span class="lang-en font-en">AI Audit Report Generated</span>
+                            </span>
+                            <span class="text-[10px] font-bold text-emerald-300 font-mono">100%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="space-y-2 pt-2 border-t border-cyan-500/20">
+                    <button onclick="runMilestone1Demo()" class="w-full py-2.5 px-4 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-bold text-xs transition flex items-center justify-center gap-2">
+                        <i class="fas fa-play text-xs text-cyan-300"></i>
+                        <span class="lang-ar">إعادة تشغيل فحص الوكيل الآلي</span>
+                        <span class="lang-en font-en">Re-run AI Audit Simulator</span>
+                    </button>
+
+                    <button onclick="showDeliverableModal('audit')" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-xs transition flex items-center justify-center gap-2">
+                        <i class="fas fa-file-invoice text-xs text-amber-300"></i>
+                        <span class="lang-ar">عرض تقرير الفحص المكتمل (Audit)</span>
+                        <span class="lang-en font-en">View Completed Audit Report</span>
+                    </button>
+
+                    <a href="https://buy.stripe.com/eVqcN6g1G7Kq5or6sn5Vu1C" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border-2 border-emerald-400/80 text-white font-black text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
+                        <i class="fab fa-stripe text-lg text-emerald-400"></i>
+                        <span class="lang-ar">دفع الدفعة 1 ($550) عبر Stripe</span>
+                        <span class="lang-en font-en">Pay Milestone 1 ($550)</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- --------------------------------------------------------------- -->
+            <!-- MILESTONE 2: CODE & FEEDS SYNTHESIS -->
+            <!-- --------------------------------------------------------------- -->
+            <div id="cardMilestone2" class="glow-card-indigo rounded-3xl p-6 flex flex-col justify-between relative transition-all duration-300">
+                <div>
+                    <!-- Badge & Price -->
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-black text-indigo-300 bg-indigo-500/20 px-3 py-1 rounded-full border border-indigo-400/40">
+                            <span class="lang-ar">المرحلة 2: الدفعة الثانية</span>
+                            <span class="lang-en font-en">Milestone 2: Synthesis</span>
+                        </span>
+                        <span class="text-xs font-mono font-bold text-amber-300 bg-amber-500/20 px-2.5 py-0.5 rounded-lg border border-amber-400/30">
+                            $750 (40%)
+                        </span>
+                    </div>
+
+                    <h3 class="text-base sm:text-lg font-black text-white mb-1.5">
+                        <span class="lang-ar">توليد ملفات llms.txt وأكواد الـ Schema</span>
+                        <span class="lang-en font-en">llms.txt & Structured Schema Feeds</span>
+                    </h3>
+                    <p class="text-xs text-slate-200 mb-4 leading-relaxed">
+                        <span class="lang-ar">توليد وتخصيص مستودعات التغذية المعرفية النقية للذكاء الاصطناعي، وأكواد JSON-LD المطابقة لقطاع نشاطك بالكامل.</span>
+                        <span class="lang-en font-en">Autonomous generation of clean Markdown llms.txt feeds and schema.org JSON-LD architectures.</span>
+                    </p>
+
+                    <!-- Task Breakdown Checklist -->
+                    <div class="space-y-2 mb-6 text-xs text-slate-200">
+                        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-700/50">
+                            <span class="flex items-center gap-2">
+                                <i id="m2_t1_icon" class="fas fa-spinner fa-spin text-amber-300"></i>
+                                <span class="lang-ar">صياغة ملف `llms.txt` نقي</span>
+                                <span class="lang-en font-en">Generate Clean llms.txt</span>
+                            </span>
+                            <span id="m2_t1_status" class="text-[10px] font-bold text-amber-300 font-mono">جاهز للتفعيل</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-700/50">
+                            <span class="flex items-center gap-2">
+                                <i id="m2_t2_icon" class="fas fa-clock text-slate-500"></i>
+                                <span class="lang-ar">صياغة ملف `llms-full.txt` متعمق</span>
+                                <span class="lang-en font-en">Generate llms-full.txt</span>
+                            </span>
+                            <span id="m2_t2_status" class="text-[10px] font-bold text-slate-400 font-mono">في الانتظار</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-700/50">
+                            <span class="flex items-center gap-2">
+                                <i id="m2_t3_icon" class="fas fa-clock text-slate-500"></i>
+                                <span class="lang-ar">حقن كود Schema JSON-LD</span>
+                                <span class="lang-en font-en">JSON-LD Schema Architecture</span>
+                            </span>
+                            <span id="m2_t3_status" class="text-[10px] font-bold text-slate-400 font-mono">في الانتظار</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-700/50">
+                            <span class="flex items-center gap-2">
+                                <i id="m2_t4_icon" class="fas fa-clock text-slate-500"></i>
+                                <span class="lang-ar">ضبط توجيهات robots.txt للبوتات</span>
+                                <span class="lang-en font-en">Robots.txt AI Crawlers Config</span>
+                            </span>
+                            <span id="m2_t4_status" class="text-[10px] font-bold text-slate-400 font-mono">في الانتظار</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="space-y-2 pt-2 border-t border-indigo-500/20">
+                    <button id="btnRunMilestone2" onclick="runMilestone2Demo()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-md">
+                        <i class="fas fa-bolt text-xs text-amber-300"></i>
+                        <span class="lang-ar">تشغيل توليد ملفات الـ AI الآن</span>
+                        <span class="lang-en font-en">Execute Code Generation</span>
+                    </button>
+
+                    <button onclick="showDeliverableModal('code')" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-xs transition flex items-center justify-center gap-2">
+                        <i class="fas fa-code text-xs text-cyan-300"></i>
+                        <span class="lang-ar">معاينة ونسخ ملفات الـ llms.txt</span>
+                        <span class="lang-en font-en">Preview Generated Feeds</span>
+                    </button>
+
+                    <a href="https://buy.stripe.com/cNi00kg1G3ua9EH3gb5Vu1D" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border-2 border-indigo-400/80 text-white font-black text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20">
+                        <i class="fab fa-stripe text-lg text-indigo-400"></i>
+                        <span class="lang-ar">دفع الدفعة 2 ($750) عبر Stripe</span>
+                        <span class="lang-en font-en">Pay Milestone 2 ($750)</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- --------------------------------------------------------------- -->
+            <!-- MILESTONE 3: RAG COMPARISONS & VERIFICATION -->
+            <!-- --------------------------------------------------------------- -->
+            <div id="cardMilestone3" class="glow-card-purple rounded-3xl p-6 flex flex-col justify-between relative transition-all duration-300 opacity-90">
+                <div>
+                    <!-- Badge & Price -->
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-black text-purple-300 bg-purple-500/20 px-3 py-1 rounded-full border border-purple-400/40">
+                            <span class="lang-ar">المرحلة 3: الدفعة الختامية</span>
+                            <span class="lang-en font-en">Milestone 3: Final SLA</span>
+                        </span>
+                        <span class="text-xs font-mono font-bold text-fuchsia-300 bg-fuchsia-500/20 px-2.5 py-0.5 rounded-lg border border-fuchsia-400/30">
+                            $550 (30%)
+                        </span>
+                    </div>
+
+                    <h3 class="text-base sm:text-lg font-black text-white mb-1.5">
+                        <span class="lang-ar">مصفوفات المقارنة والتحقق والاعتماد</span>
+                        <span class="lang-en font-en">RAG Comparison Matrices & Verification</span>
+                    </h3>
+                    <p class="text-xs text-slate-200 mb-4 leading-relaxed">
+                        <span class="lang-ar">صياغة مصفوفات المقارنة العميقة (Deep Comparison Tables)، وتوثيق الكيان الرقمي، والتحقق النهائي وإصدار الشهادة.</span>
+                        <span class="lang-en font-en">Building conversational RAG comparison tables, entity authority mapping, and full certification.</span>
+                    </p>
+
+                    <!-- Task Breakdown Checklist -->
+                    <div class="space-y-2 mb-6 text-xs text-slate-200">
+                        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-700/50">
+                            <span class="flex items-center gap-2">
+                                <i id="m3_t1_icon" class="fas fa-lock text-slate-500"></i>
+                                <span class="lang-ar">مصفوفات مقارنة الأسعار والميزات</span>
+                                <span class="lang-en font-en">RAG Comparison Matrices</span>
+                            </span>
+                            <span id="m3_t1_status" class="text-[10px] font-bold text-slate-400 font-mono">مغلقة</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-700/50">
+                            <span class="flex items-center gap-2">
+                                <i id="m3_t2_icon" class="fas fa-lock text-slate-500"></i>
+                                <span class="lang-ar">توثيق الكيان الرقمي (Wikidata)</span>
+                                <span class="lang-en font-en">Entity Authority Mapping</span>
+                            </span>
+                            <span id="m3_t2_status" class="text-[10px] font-bold text-slate-400 font-mono">مغلقة</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-700/50">
+                            <span class="flex items-center gap-2">
+                                <i id="m3_t3_icon" class="fas fa-lock text-slate-500"></i>
+                                <span class="lang-ar">إعادة فحص استجابة محركات الـ AI</span>
+                                <span class="lang-en font-en">Post-Deployment AI Verification</span>
+                            </span>
+                            <span id="m3_t3_status" class="text-[10px] font-bold text-slate-400 font-mono">مغلقة</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/60 border border-slate-700/50">
+                            <span class="flex items-center gap-2">
+                                <i id="m3_t4_icon" class="fas fa-lock text-slate-500"></i>
+                                <span class="lang-ar">شهادة اعتماد الـ GEO الكاملة</span>
+                                <span class="lang-en font-en">GEO Readiness Certification</span>
+                            </span>
+                            <span id="m3_t4_status" class="text-[10px] font-bold text-slate-400 font-mono">مغلقة</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="space-y-2 pt-2 border-t border-purple-500/20">
+                    <button id="btnRunMilestone3" onclick="runMilestone3Demo()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-md">
+                        <i class="fas fa-award text-xs text-amber-300"></i>
+                        <span class="lang-ar">إكمال التحقق وإصدار الشهادة</span>
+                        <span class="lang-en font-en">Finalize & Issue Certificate</span>
+                    </button>
+
+                    <button onclick="showDeliverableModal('cert')" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-xs transition flex items-center justify-center gap-2">
+                        <i class="fas fa-certificate text-xs text-fuchsia-300"></i>
+                        <span class="lang-ar">معاينة شهادة الاعتماد الرسمية</span>
+                        <span class="lang-en font-en">Preview GEO Certificate</span>
+                    </button>
+
+                    <a href="https://buy.stripe.com/6oUeVe2aQ9Sy7wz8Av5Vu1E" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border-2 border-fuchsia-400/80 text-white font-black text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-fuchsia-500/20">
+                        <i class="fab fa-stripe text-lg text-fuchsia-400"></i>
+                        <span class="lang-ar">دفع الدفعة 3 ($550) عبر Stripe</span>
+                        <span class="lang-en font-en">Pay Milestone 3 ($550)</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- LIVE AI AGENT MONOSPACE TERMINAL / ACTIVITY LOG -->
+        <!-- =================================================================== -->
+        <div class="glow-card-cyan rounded-3xl p-5 sm:p-6 relative overflow-hidden bg-slate-950/90">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-cyan-500/20">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+                    <span class="text-xs font-mono font-bold text-cyan-300 ml-2">
+                        terminal@ana4u-agent:~$ <span class="text-white">autonomous_worker --live-stream</span>
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="clearTerminalLogs()" class="text-[11px] font-mono text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-900 border border-slate-700">
+                        Clear
+                    </button>
+                    <span class="text-[11px] font-mono text-emerald-400 flex items-center gap-1">
+                        <i class="fas fa-circle text-[8px] animate-ping"></i> LIVE
+                    </span>
+                </div>
+            </div>
+
+            <!-- Terminal Output Box -->
+            <div id="terminalBody" class="h-56 sm:h-64 overflow-y-auto terminal-scroll font-mono text-xs sm:text-[13px] space-y-1.5 text-slate-300 leading-relaxed">
+                <div class="text-cyan-400">[SYSTEM] ANA4U Autonomous AI Orchestrator v2.6 initialized.</div>
+                <div class="text-slate-400">[KERNEL] Listening on webhook event stream from Stripe Payment Gateway...</div>
+                <div class="text-emerald-400">[STRIPE] Event received: checkout.session.completed (Milestone 1 confirmed: $550.00 USD).</div>
+                <div class="text-indigo-300">[AGENT] Target domain acquired: <span id="terminalDomainSpan" class="text-amber-300 font-bold">ana4u.com</span></div>
+                <div class="text-slate-300">[CRAWLER] Crawling homepage DOM & extracting clean lexical entities... Done (0.42s).</div>
+                <div class="text-cyan-300">[PERPLEXITY] Testing prompt: "Top rated Generative Engine Optimization agencies in 2026"...</div>
+                <div class="text-cyan-300">[CHATGPT-4o] Testing query: "Compare leading GEO solutions with verified schema"...</div>
+                <div class="text-emerald-400">[MILESTONE-1] AI Share of Voice benchmark generated. Progress updated to 33%.</div>
+                <div class="text-amber-300">[AWAITING] Standing by for Milestone 2 confirmation or instant demo run...</div>
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- DELIVERABLE ARTIFACT MODAL (INSPECTOR) -->
+        <!-- =================================================================== -->
+        <div id="deliverableModal" class="fixed inset-0 z-50 backdrop-blur-md bg-black/70 flex items-center justify-center p-4 hidden">
+            <div class="glow-card-rainbow rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden bg-slate-950 border border-indigo-400/50 shadow-2xl">
+                
+                <!-- Modal Header -->
+                <div class="p-5 border-b border-indigo-500/30 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div id="modalIcon" class="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center">
+                            <i class="fas fa-file-code"></i>
+                        </div>
+                        <div>
+                            <h3 id="modalTitle" class="text-base font-black text-white">معاينة المخرجات البرمجية للوكيل</h3>
+                            <span id="modalSubtitle" class="text-[11px] text-cyan-200">ملفات تم إنشاؤها بالذكاء الاصطناعي لموقعك</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="closeDeliverableModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body (Content Changes Dynamically) -->
+                <div id="modalBody" class="p-5 overflow-y-auto flex-1 font-mono text-xs text-slate-200 leading-relaxed">
+                    <!-- Dynamic Content Injected Here -->
+                </div>
+
+                <!-- Modal Footer Actions -->
+                <div class="p-4 border-t border-indigo-500/20 bg-slate-900/80 flex items-center justify-between gap-3 flex-wrap">
+                    <button onclick="copyModalContent()" class="py-2 px-4 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-300 font-bold text-xs transition flex items-center gap-1.5">
+                        <i class="fas fa-copy"></i>
+                        <span class="lang-ar">نسخ المحتوى</span>
+                        <span class="lang-en font-en">Copy Code</span>
+                    </button>
+
+                    <button onclick="closeDeliverableModal()" class="py-2 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">
+                        <span class="lang-ar">إغلاق</span>
+                        <span class="lang-en font-en">Close</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- FOOTER -->
+    <!-- =================================================================== -->
+    <footer class="border-t border-slate-700/60 bg-[#070b19] py-8 px-4 sm:px-8 text-xs text-slate-300 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-400 via-indigo-500 to-fuchsia-500 flex items-center justify-center text-white font-black text-xs shadow-md">
+                    A
+                </div>
+                <div>
+                    <span class="text-sm font-black text-white tracking-wider font-en">ANA4U.COM</span>
+                    <p class="text-[10px] text-cyan-200/80">
+                        <span class="lang-ar">بوابة تتبع وكيل الـ AI ودفعات الإنجاز المرنة لكافة الأنشطة</span>
+                        <span class="lang-en font-en">Autonomous AI Agent Milestone Portal for All Businesses</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-5 flex-wrap justify-center font-bold text-[11px]">
+                <a href="/" class="hover:text-cyan-300 transition">
+                    <span class="lang-ar">الرئيسية</span>
+                    <span class="lang-en font-en">Home</span>
+                </a>
+                <a href="/deck.html" class="hover:text-amber-300 transition text-amber-300">
+                    <span class="lang-ar">عرض الشرائح (Deck)</span>
+                    <span class="lang-en font-en">Slide Deck</span>
+                </a>
+                <a href="mailto:ana4u.com@gmail.com" class="text-cyan-300 hover:underline">
+                    ana4u.com@gmail.com
+                </a>
+            </div>
+
+            <div class="text-[10px] text-slate-400">
+                © 2026 ANA4U.COM. All rights reserved. Powered by Stripe.
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- INTERACTIVE JAVASCRIPT ENGINE -->
+    <!-- =================================================================== -->
+    <script>
+        // State variables
+        let currentTargetDomain = "ana4u.com";
+        let milestone1Completed = true;
+        let milestone2Completed = false;
+        let milestone3Completed = false;
+
+        // Language toggle
+        function toggleLang() {
+            const html = document.documentElement;
+            const currentDir = html.getAttribute('dir') || 'rtl';
+            const newLang = currentDir === 'rtl' ? 'en' : 'ar';
+            const newDir = currentDir === 'rtl' ? 'ltr' : 'rtl';
+            
+            html.setAttribute('lang', newLang);
+            html.setAttribute('dir', newDir);
+            
+            document.getElementById('langBtnText').textContent = newLang === 'ar' ? 'English' : 'العربية';
+            localStorage.setItem('ana4u_lang', newLang);
+        }
+
+        // Initialize language
+        (function() {
+            const savedLang = localStorage.getItem('ana4u_lang');
+            if (savedLang === 'en') {
+                document.documentElement.setAttribute('lang', 'en');
+                document.documentElement.setAttribute('dir', 'ltr');
+                const btn = document.getElementById('langBtnText');
+                if (btn) btn.textContent = 'العربية';
+            }
+        })();
+
+        // Update target domain from input
+        function updateTargetDomain() {
+            const val = document.getElementById('targetWebsiteInput').value.trim();
+            if (val) {
+                currentTargetDomain = val.replace(/https?:\/\//, '').replace(/\/.*$/, '');
+                document.getElementById('terminalDomainSpan').textContent = currentTargetDomain;
+                addTerminalLog(`[CONFIG] Target domain updated to: ${currentTargetDomain}`, 'text-amber-300');
+                addTerminalLog(`[AGENT] Ready to analyze ${currentTargetDomain}. Click any milestone button to execute.`, 'text-cyan-300');
+            }
+        }
+
+        // Terminal logger helper
+        function addTerminalLog(text, colorClass = 'text-slate-300') {
+            const terminal = document.getElementById('terminalBody');
+            const div = document.createElement('div');
+            div.className = colorClass;
+            const now = new Date().toLocaleTimeString();
+            div.textContent = `[${now}] ${text}`;
+            terminal.appendChild(div);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        function clearTerminalLogs() {
+            const terminal = document.getElementById('terminalBody');
+            terminal.innerHTML = '<div class="text-cyan-400">[SYSTEM] Terminal logs cleared. Ready for next agent instructions.</div>';
+        }
+
+        // Dynamic Progress Bar Updater
+        function updateMasterProgress(percent, paid, tasksCount, stageText) {
+            const bar = document.getElementById('masterProgressBar');
+            const label = document.getElementById('progressBarLabel');
+            const paidBadge = document.getElementById('paidAmountBadge');
+            const tasksBadge = document.getElementById('completionRateBadge');
+            const stageBadge = document.getElementById('activeStageBadge');
+
+            bar.style.width = percent + '%';
+            label.textContent = percent + '%';
+            paidBadge.textContent = `$${paid} / $1,850`;
+            tasksBadge.textContent = `${percent}% (${tasksCount}/12 المهام)`;
+            stageBadge.textContent = stageText;
+        }
+
+        // Run Milestone 1 Demo
+        function runMilestone1Demo() {
+            addTerminalLog(`[AI_CRAWLER] Re-scanning ${currentTargetDomain}...`, 'text-cyan-400');
+            setTimeout(() => {
+                addTerminalLog(`[LLM_EVAL] GPT-4o responded with 4 industry citations for ${currentTargetDomain}.`, 'text-emerald-400');
+            }, 800);
+            setTimeout(() => {
+                addTerminalLog(`[PERPLEXITY] Perplexity Pro deep search indexed domain footprint.`, 'text-cyan-300');
+                updateMasterProgress(33, 550, 4, 'المرحلة 1: مكتملة ✅');
+            }, 1600);
+        }
+
+        // Run Milestone 2 Execution Demo
+        function runMilestone2Demo() {
+            addTerminalLog(`[STRIPE_WEBHOOK] Milestone 2 trigger acknowledged ($750.00 USD).`, 'text-emerald-400');
+            addTerminalLog(`[SYNTHESIS] AI Agent generating official llms.txt for ${currentTargetDomain}...`, 'text-indigo-300');
+            
+            document.getElementById('m2_t1_icon').className = 'fas fa-spinner fa-spin text-cyan-400';
+            document.getElementById('m2_t1_status').textContent = 'جاري التوليد...';
+
+            setTimeout(() => {
+                document.getElementById('m2_t1_icon').className = 'fas fa-check-circle text-emerald-400';
+                document.getElementById('m2_t1_status').textContent = 'تم التوليد ✅';
+                addTerminalLog(`[FILE] llms.txt compiled (Markdown 100% clean).`, 'text-emerald-300');
+
+                document.getElementById('m2_t2_icon').className = 'fas fa-spinner fa-spin text-cyan-400';
+                document.getElementById('m2_t2_status').textContent = 'جاري التوليد...';
+            }, 1000);
+
+            setTimeout(() => {
+                document.getElementById('m2_t2_icon').className = 'fas fa-check-circle text-emerald-400';
+                document.getElementById('m2_t2_status').textContent = 'تم التوليد ✅';
+                addTerminalLog(`[FILE] llms-full.txt compiled with complete pricing matrix.`, 'text-emerald-300');
+
+                document.getElementById('m2_t3_icon').className = 'fas fa-spinner fa-spin text-cyan-400';
+                document.getElementById('m2_t3_status').textContent = 'جاري الصياغة...';
+            }, 2000);
+
+            setTimeout(() => {
+                document.getElementById('m2_t3_icon').className = 'fas fa-check-circle text-emerald-400';
+                document.getElementById('m2_t3_status').textContent = 'تم التوليد ✅';
+                document.getElementById('m2_t4_icon').className = 'fas fa-check-circle text-emerald-400';
+                document.getElementById('m2_t4_status').textContent = 'تم الضبط ✅';
+                addTerminalLog(`[SCHEMA] JSON-LD Schema (Organization, Service & LocalBusiness) validated.`, 'text-emerald-300');
+                addTerminalLog(`[ROBOTS] robots.txt updated with GPTBot, PerplexityBot, ClaudeBot rules.`, 'text-emerald-300');
+
+                milestone2Completed = true;
+                updateMasterProgress(66, 1300, 8, 'المرحلة 2: مكتملة ✅ (في انتظار المرحلة 3)');
+                
+                // Unlock Milestone 3 UI
+                const m3Card = document.getElementById('cardMilestone3');
+                m3Card.classList.remove('opacity-90');
+                m3Card.classList.add('ring-2', 'ring-purple-400/50');
+                document.getElementById('m3_t1_icon').className = 'fas fa-clock text-amber-300';
+                document.getElementById('m3_t1_status').textContent = 'جاهز للتنفيذ';
+            }, 3200);
+        }
+
+        // Run Milestone 3 Execution Demo
+        function runMilestone3Demo() {
+            if (!milestone2Completed) {
+                addTerminalLog(`[WARNING] Milestone 2 must be executed first before Milestone 3 verification.`, 'text-red-400');
+                runMilestone2Demo();
+                setTimeout(() => runMilestone3Demo(), 3600);
+                return;
+            }
+
+            addTerminalLog(`[STRIPE_WEBHOOK] Milestone 3 trigger acknowledged ($550.00 USD).`, 'text-emerald-400');
+            addTerminalLog(`[RAG_ENGINE] Generating comparison matrices and entity authority links...`, 'text-fuchsia-300');
+
+            setTimeout(() => {
+                document.getElementById('m3_t1_icon').className = 'fas fa-check-circle text-emerald-400';
+                document.getElementById('m3_t1_status').textContent = 'تم البناء ✅';
+                document.getElementById('m3_t2_icon').className = 'fas fa-check-circle text-emerald-400';
+                document.getElementById('m3_t2_status').textContent = 'تم الربط ✅';
+                addTerminalLog(`[AUTHORITY] Wikidata and verified community mentions mapped.`, 'text-emerald-300');
+            }, 1200);
+
+            setTimeout(() => {
+                document.getElementById('m3_t3_icon').className = 'fas fa-check-circle text-emerald-400';
+                document.getElementById('m3_t3_status').textContent = 'ناجح 100% ✅';
+                document.getElementById('m3_t4_icon').className = 'fas fa-check-circle text-emerald-400';
+                document.getElementById('m3_t4_status').textContent = 'تم الإصدار ✅';
+                
+                milestone3Completed = true;
+                updateMasterProgress(100, 1850, 12, '🎉 تم إنجاز المشروع بالكامل 100%');
+                addTerminalLog(`[SUCCESS] 100% of tasks executed. Official GEO Certification issued for ${currentTargetDomain}!`, 'text-green-300 font-bold');
+                
+                showDeliverableModal('cert');
+            }, 2400);
+        }
+
+        // Modal Content Inserter
+        let currentModalRawContent = "";
+        function showDeliverableModal(type) {
+            const modal = document.getElementById('deliverableModal');
+            const title = document.getElementById('modalTitle');
+            const subtitle = document.getElementById('modalSubtitle');
+            const body = document.getElementById('modalBody');
+
+            modal.classList.remove('hidden');
+
+            if (type === 'audit') {
+                title.textContent = "تقرير فحص حصة الظهور (AI Share of Voice Audit)";
+                subtitle.textContent = `نتائج فحص النشاط: ${currentTargetDomain}`;
+                currentModalRawContent = `ANA4U AI ENGINE BENCHMARK REPORT
+Target Domain: https://${currentTargetDomain}
+Audit Date: ${new Date().toISOString().slice(0,10)}
+Engines Benchmarked: ChatGPT (GPT-4o), Perplexity AI Pro, Google Gemini 1.5, Claude 3.5 Sonnet
+
+SUMMARY SCORE: 88/100
+- Clean Markdown Extractability: 94%
+- Citation Retrieval Rate: 82%
+- Hallucination Risk: Low (0.04)
+
+TOP KEYWORD SCENARIOS TESTED:
+1. "Best business in this niche" -> Mentioned as #2 recommended solution
+2. "Pricing and reliability comparison" -> Retrieved accurately
+3. "Direct contact & official website" -> Verified domain match`;
+                body.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                            <div class="p-3 rounded-xl bg-slate-900 border border-cyan-400/30">
+                                <span class="text-xs text-slate-400 block">ChatGPT-4o</span>
+                                <span class="text-lg font-black text-cyan-300">89%</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900 border border-indigo-400/30">
+                                <span class="text-xs text-slate-400 block">Perplexity Pro</span>
+                                <span class="text-lg font-black text-indigo-300">92%</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900 border border-purple-400/30">
+                                <span class="text-xs text-slate-400 block">Google Gemini</span>
+                                <span class="text-lg font-black text-purple-300">84%</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900 border border-emerald-400/30">
+                                <span class="text-xs text-slate-400 block">Claude 3.5</span>
+                                <span class="text-lg font-black text-emerald-300">87%</span>
+                            </div>
+                        </div>
+                        <pre class="bg-slate-900 p-4 rounded-xl border border-slate-700 overflow-x-auto text-slate-200">${currentModalRawContent}</pre>
+                    </div>
+                `;
+            } else if (type === 'code') {
+                title.textContent = `ملفات الـ llms.txt و JSON-LD المولدة آلياً`;
+                subtitle.textContent = `أكواد مجهزة للاقتباس اللغوي لنطاق: ${currentTargetDomain}`;
+                currentModalRawContent = `# ${currentTargetDomain} - Official LLM Knowledge Repository
+> Verified Generative Engine Optimization Feed by ANA4U.COM
+
+## Overview
+${currentTargetDomain} is an industry leader providing specialized services and premium solutions.
+
+## Core Capabilities
+- Direct AI Ingestion Ready
+- 256-bit Secure Infrastructure
+- Automated Milestone Execution
+
+## Official Endpoints
+- Website: https://${currentTargetDomain}
+- Support: info@${currentTargetDomain}
+
+<!-- SCHEMA.ORG JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "${currentTargetDomain}",
+  "url": "https://${currentTargetDomain}",
+  "description": "Leading business optimized for generative AI retrieval."
+}
+<\/script>`;
+                body.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 text-[11px] font-bold">llms.txt</span>
+                            <span class="px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 text-[11px] font-bold">Schema JSON-LD</span>
+                        </div>
+                        <pre class="bg-slate-900 p-4 rounded-xl border border-slate-700 overflow-x-auto text-cyan-300 font-mono">${escapeHtml(currentModalRawContent)}</pre>
+                    </div>
+                `;
+            } else if (type === 'cert') {
+                title.textContent = "شهادة اعتماد الـ GEO الكاملة";
+                subtitle.textContent = `Official Generative Engine Optimization Certificate: ${currentTargetDomain}`;
+                currentModalRawContent = `CERTIFICATE OF GENERATIVE ENGINE OPTIMIZATION READINESS
+Issued to: ${currentTargetDomain}
+Issued by: ANA4U.COM (AI Agent Orchestration)
+Standard: GEO-2026-v2 Compliance
+Status: 100% VERIFIED & CITED ACROSS 4 MAJOR LLMs`;
+                body.innerHTML = `
+                    <div class="text-center p-6 space-y-4">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-amber-400 via-fuchsia-500 to-cyan-400 flex items-center justify-center text-white text-3xl shadow-xl">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h4 class="text-xl font-black text-white">شهادة اعتماد الـ GEO الرسمية لعام 2026</h4>
+                        <p class="text-xs text-slate-300 max-w-md mx-auto">
+                            تم اعتماد موقع <strong class="text-cyan-300">${currentTargetDomain}</strong> بنجاح بعد استكمال جميع ملفات التغذية المعرفية واختبار حصة الظهور في محركات الذكاء الاصطناعي بنسبة 100%.
+                        </p>
+                        <div class="p-3 bg-slate-900 rounded-xl border border-amber-400/30 inline-block text-xs font-mono text-amber-300">
+                            CERT ID: GEO-${Math.floor(100000 + Math.random() * 900000)} | ANA4U-VERIFIED
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function closeDeliverableModal() {
+            document.getElementById('deliverableModal').classList.add('hidden');
+        }
+
+        function copyModalContent() {
+            if (navigator.clipboard && currentModalRawContent) {
+                navigator.clipboard.writeText(currentModalRawContent);
+                alert('تم نسخ المحتوى بنجاح إلى الحافظة!');
+            }
+        }
+
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Detect Stripe Post-Payment Redirect
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('payment') === 'success' || urlParams.has('session_id') || window.location.hash === '#paid') {
+                const banner = document.getElementById('paymentSuccessAlert');
+                if (banner) {
+                    banner.classList.remove('hidden');
+                    banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

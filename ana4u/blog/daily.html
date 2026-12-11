@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANA4U Knowledge Hub | مقالات GEO و أتمتة الأعمال</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body{font-family:'IBM Plex Sans Arabic',sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:32px 16px;line-height:1.75}
+    .wrap{max-width:900px;margin:0 auto}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:12px}
+    .btn{padding:8px 16px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-family:inherit;font-weight:600;text-decoration:none;color:#0f172a}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:26px;margin-bottom:20px;box-shadow:0 6px 20px rgba(15,23,42,.04)}
+    .qa{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:.94rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 id="hTitle" style="margin:0 0 4px;">مدونة ANA4U — مقالات GEO وأتمتة المبيعات</h1>
+        <p id="hSub" style="margin:0;color:#64748b;">مقالات يومية محدثة آلياً لمحركات البحث والذكاء الاصطناعي</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <a href="../index.html" class="btn" id="homeBtn">الرئيسية</a>
+        <button id="langBtn" class="btn" type="button">English</button>
+      </div>
+    </div>
+    <div id="feed"></div>
+  </div>
+  <script>
+    let lang = localStorage.getItem("ana4u_lang") || "ar";
+    let items = [];
+    function render() {
+      const en = lang === "en";
+      document.documentElement.lang = en ? "en" : "ar";
+      document.documentElement.dir = en ? "ltr" : "rtl";
+      document.getElementById("langBtn").textContent = en ? "العربية" : "English";
+      document.getElementById("homeBtn").textContent = en ? "Home" : "الرئيسية";
+      document.getElementById("hTitle").textContent = en ? "ANA4U Knowledge Hub — GEO & AI Automation" : "مدونة ANA4U — مقالات GEO وأتمتة المبيعات";
+      document.getElementById("hSub").textContent = en ? "Daily AI-search and business automation guides" : "مقالات يومية محدثة آلياً لمحركات البحث والذكاء الاصطناعي";
+      const feed = document.getElementById("feed");
+      if (!items.length) {
+        feed.innerHTML = `<div class="card">${en ? "Articles will appear automatically after the first daily run." : "ستظهر المقالات تلقائياً بعد أول تشغيل للنشر اليومي."}</div>`;
+        return;
+      }
+      feed.innerHTML = items.map(a => `
+        <article class="card">
+          <div style="font-size:.82rem;color:#64748b;margin-bottom:6px;">${a.date || ""}</div>
+          <h2 style="margin:0 0 10px;">${a.title[lang]}</h2>
+          <div class="qa">${a.quickAnswer[lang]}</div>
+          <div>${a.body[lang]}</div>
+        </article>
+      `).join("");
+    }
+    document.getElementById("langBtn").onclick = () => { lang = lang === "ar" ? "en" : "ar"; localStorage.setItem("ana4u_lang", lang); render(); };
+    fetch("../data/articles.json").then(r => r.ok ? r.json() : []).then(d => { items = d; render(); }).catch(() => render());
+  </script>
+</body>
+</html>
