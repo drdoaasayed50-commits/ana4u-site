@@ -171,6 +171,10 @@
                     <span class="lang-ar">⚡ منظومة النمو المزدوجة (Bundle)</span>
                     <span class="lang-en font-en">⚡ Dual Growth Engine</span>
                 </button>
+                <a href="/blog/daily.html" class="px-4 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/50 text-xs font-bold transition">
+                    <span class="lang-ar">📰 المقالات اليومية الآلية ↗</span>
+                    <span class="lang-en font-en">📰 Daily Auto-Articles ↗</span>
+                </a>
             </div>
         </div>
 
@@ -420,12 +424,63 @@
             });
         }
 
-        // Initialize on load
+                async function loadDailyArticlesIntoGrid() {
+            try {
+                const res = await fetch('/data/articles.json', { cache: 'no-store' });
+                if (!res.ok) return;
+                const items = await res.json();
+                if (!Array.isArray(items) || !items.length) return;
+                const grid = document.getElementById('articlesGrid');
+                const today = new Date().toISOString().slice(0, 10);
+                const visible = items.filter(a => !a.date || a.date <= today);
+                visible.slice().reverse().forEach(a => {
+                    const card = document.createElement('article');
+                    card.setAttribute('data-cat', a.cat || 'GEO');
+                    card.className = 'glow-card rounded-3xl p-6 flex flex-col justify-between space-y-4 border-emerald-400/30';
+                    const catLabel = a.cat || 'GEO';
+                    card.innerHTML = `
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between text-xs text-slate-400">
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 font-bold">${catLabel} • Daily</span>
+                                <span>${a.date || ''}</span>
+                            </div>
+                            <h2 class="text-xl font-bold text-white leading-snug">
+                                <span class="lang-ar">${a.title?.ar || ''}</span>
+                                <span class="lang-en font-en">${a.title?.en || ''}</span>
+                            </h2>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                <span class="lang-ar">${a.quickAnswer?.ar || ''}</span>
+                                <span class="lang-en font-en">${a.quickAnswer?.en || ''}</span>
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+                            <span class="text-xs text-slate-500">
+                                <span class="lang-ar">⏱️ 4 دقائق قراءة</span>
+                                <span class="lang-en font-en">⏱️ 4 min read</span>
+                            </span>
+                            <a href="/blog/daily.html" class="text-emerald-400 hover:text-emerald-300 font-bold text-sm flex items-center gap-1">
+                                <span class="lang-ar">اقرأ المقال ←</span>
+                                <span class="lang-en font-en">Read Full Guide →</span>
+                            </a>
+                        </div>
+                    `;
+                    grid.prepend(card);
+                });
+                const total = document.querySelectorAll('#articlesGrid article').length;
+                const allBtn = document.getElementById('catBtn_ALL');
+                if (allBtn) {
+                    allBtn.innerHTML = `<span class="lang-ar">جميع المقالات (${total})</span><span class="lang-en font-en">All Articles (${total})</span>`;
+                }
+            } catch (e) {}
+        }
+
+// Initialize on load
         document.addEventListener('DOMContentLoaded', () => {
             const urlParams = new URLSearchParams(window.location.search);
             const langParam = urlParams.get('lang');
             const targetLang = (langParam === 'en' || langParam === 'ar') ? langParam : currentLang;
             applyLanguage(targetLang);
+            loadDailyArticlesIntoGrid();
         });
     </script>
 </body>
