@@ -11,6 +11,9 @@ permissions:
 jobs:
   publish-article:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ana4u
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
