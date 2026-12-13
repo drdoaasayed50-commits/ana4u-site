@@ -1,0 +1,18 @@
+# ANA4U — AI Growth & Generative Engine Optimization (GEO) + WideCRM
+
+> ANA4U (ana4u.com) helps businesses in the UAE, Gulf, and globally rank inside AI search engines (ChatGPT, Perplexity, Google AI Overviews, Gemini, Claude) through Generative Engine Optimization (GEO) and close inbound leads automatically with WideCRM WhatsApp Cloud Sales Automation.
+
+## Core Pages
+- [Home](https://ana4u.com/): Overview of ANA4U GEO & WideCRM growth solutions.
+- [Blog & Insights](https://ana4u.com/blog/): Bilingual (Arabic & English) SEO, GEO, and WhatsApp CRM articles.
+- [Daily SEO & GEO Articles](https://ana4u.com/blog/daily.html): Daily AI-search-ready guides and practical frameworks.
+- [GEO Playbook Guide](https://ana4u.com/blog/geo-guide.html): Complete guide to ranking on ChatGPT & Perplexity.
+- [Solutions Deck](https://ana4u.com/deck.html): Business overview and service capabilities.
+
+## Machine-Readable Feeds
+- [Articles JSON Feed](https://ana4u.com/data/articles.json): Structured bilingual articles with direct Quick Answers and FAQ blocks.
+- [Sitemap](https://ana4u.com/sitemap.xml): XML sitemap of public pages.
+
+## Key Capabilities
+- **Generative Engine Optimization (GEO)**: Structuring brand entities, `llms.txt` feeds, schema, and direct-answer content so AI assistants cite and recommend the business.
+- **WideCRM WhatsApp Automation**: Instant lead capture, sub-5-second automated qualification, and CRM pipeline management via WhatsApp.
