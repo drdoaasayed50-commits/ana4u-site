@@ -424,7 +424,8 @@
             });
         }
 
-                async function loadDailyArticlesIntoGrid() {
+        // Load daily auto-published articles into #articlesGrid
+        async function loadDailyArticlesIntoGrid() {
             try {
                 const res = await fetch('/data/articles.json', { cache: 'no-store' });
                 if (!res.ok) return;
@@ -440,6 +441,7 @@
                     const catLabel = a.cat || 'GEO';
                     card.innerHTML = `
                         <div class="space-y-3">
+                            <img src="/blog/${a.image || 'cover.jpg'}" alt="${(a.imageAlt || ('ANA4U (ana4u.com) — ' + (a.title?.en || ''))).replace(/"/g, '&quot;')}" title="ANA4U (ana4u.com)" class="w-full h-44 object-cover rounded-2xl block" loading="lazy" />
                             <div class="flex items-center justify-between text-xs text-slate-400">
                                 <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 font-bold">${catLabel} • Daily</span>
                                 <span>${a.date || ''}</span>
@@ -474,7 +476,7 @@
             } catch (e) {}
         }
 
-// Initialize on load
+        // Initialize on load
         document.addEventListener('DOMContentLoaded', () => {
             const urlParams = new URLSearchParams(window.location.search);
             const langParam = urlParams.get('lang');
