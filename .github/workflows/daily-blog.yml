@@ -26,4 +26,5 @@ jobs:
           git config user.name "ANA4U Auto-Publisher"
           git config user.email "bot@ana4u.com"
           git add data/articles.json scripts/keywords_queue.json
+          if [ -d blog/images ]; then git add blog/images; fi
           git diff --cached --quiet || (git commit -m "chore: publish daily article" && git push)
