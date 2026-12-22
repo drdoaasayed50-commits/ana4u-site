@@ -79,10 +79,38 @@ def main():
         raw = call_api("https://text.pollinations.ai/openai", "openai", prompt)
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    title_en = extract_tag(raw, "TITLE_EN", topic["keywordEn"])
+    title_ar = extract_tag(raw, "TITLE_AR", topic["keywordAr"])
+
+    # Generate unique per-article SEO/GEO image named after the site + date + topic
+    slug = re.sub(r"[^a-z0-9]+", "-", title_en.lower()).strip("-")[:45] or "geo-guide"
+    img_filename = f"ana4u-com-{today}-{slug}.jpg"
+    img_dir = ROOT / "blog" / "images"
+    img_dir.mkdir(parents=True, exist_ok=True)
+    img_path = img_dir / img_filename
+    img_rel = "cover.jpg"
+    try:
+        import hashlib, urllib.parse
+        seed = int(hashlib.md5(img_filename.encode()).hexdigest()[:8], 16)
+        img_prompt = urllib.parse.quote(
+            f"modern minimalist 3D SaaS editorial blog illustration about {topic['keywordEn']}, deep indigo and emerald gradient, clean vector tech, no text"
+        )
+        img_url = f"https://image.pollinations.ai/prompt/{img_prompt}?width=1200&height=630&nologo=true&seed={seed}"
+        img_req = urllib.request.Request(img_url, headers={"User-Agent": f"{SITE_NAME}Publisher/1.0"})
+        with urllib.request.urlopen(img_req, timeout=45) as ir:
+            data = ir.read()
+            if len(data) > 5000:
+                img_path.write_bytes(data)
+                img_rel = f"images/{img_filename}"
+    except Exception as e:
+        print(f"[{SITE_DOMAIN}] Image fallback used: {e}")
+
     article = {
         "cat": topic["cat"],
         "date": today,
-        "title": {"ar": extract_tag(raw, "TITLE_AR", topic["keywordAr"]), "en": extract_tag(raw, "TITLE_EN", topic["keywordEn"])},
+        "image": img_rel,
+        "imageAlt": f"{SITE_NAME} ({SITE_DOMAIN}) — {title_en}",
+        "title": {"ar": title_ar, "en": title_en},
         "quickAnswer": {"ar": extract_tag(raw, "QUICK_AR", topic["keywordAr"]), "en": extract_tag(raw, "QUICK_EN", topic["keywordEn"])},
         "body": {"ar": extract_tag(raw, "BODY_AR", raw), "en": extract_tag(raw, "BODY_EN", raw)}
     }
